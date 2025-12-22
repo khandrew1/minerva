@@ -38,12 +38,12 @@ const Form = () => {
   });
 
   return (
-    <div className="flex justify-center flex-col items-center">
-      <Image src={favicon} alt="logo" width={100} height={100} />
+    <div className="flex justify-center flex-col items-center gap-4">
+      <Image src={favicon} alt="logo" height={100} />
       <Card className="w-full sm:max-w-md">
         <Header />
         <Fields form={form} />
-        <Footer form={form} />
+        <Footer />
       </Card>
     </div>
   );
