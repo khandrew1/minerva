@@ -1,5 +1,7 @@
 export const shirts: string[] = ["XS", "S", "M", "L", "XL", "XXL"];
 
+export const affiliations: string[] = ["Professor", "Industry", "Student"];
+
 export const grades: string[] = [
   "Less than High School",
   "High School",

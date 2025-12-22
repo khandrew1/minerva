@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import * as z from "zod";
-import { ages, genders, grades, majors, shirts } from "../data/register";
+import { ages, genders, grades, majors, shirts } from "../data/information";
 import { countries } from "../data/countries";
 import { schools } from "../data/schools";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -55,33 +55,19 @@ export const schema = z.object({
     .min(2, "Discord username must be at least 2 characters.")
     .max(32, "Discord username must be at most 32 characters."),
 
-  major: z.literal(majors, {
-    message: "Please select a valid major.",
-  }),
+  major: z.literal(majors, "Please select a valid major."),
 
-  age: z.literal(ages, {
-    message: "Please select a valid age.",
-  }),
+  age: z.literal(ages, "Please select a valid age."),
 
-  country: z.literal(countries, {
-    message: "Please select a valid country.",
-  }),
+  country: z.literal(countries, "Please select a valid country."),
 
-  school: z.literal(schools, {
-    message: "Please select a valid school.",
-  }),
+  school: z.literal(schools, "Please select a valid school."),
 
-  grade: z.literal(grades, {
-    message: "Please select a valid grade.",
-  }),
+  grade: z.literal(grades, "Please select a valid grade."),
 
-  gender: z.literal(genders, {
-    message: "Please select a valid gender.",
-  }),
+  gender: z.literal(genders, "Please select a valid gender."),
 
-  shirt: z.literal(shirts, {
-    message: "Please select a valid shirt size.",
-  }),
+  shirt: z.literal(shirts, "Please select a valid shirt."),
 
   terms: z.literal(true, "You must accept the terms and conditions."),
 
