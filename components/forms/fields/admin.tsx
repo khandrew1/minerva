@@ -37,6 +37,7 @@ export const metadata = {
 };
 
 export const schema = z.object({
+  id: z.number(),
   firstname: z
     .string()
     .min(2, "First name must be at least 2 characters.")

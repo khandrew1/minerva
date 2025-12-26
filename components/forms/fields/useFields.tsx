@@ -1,13 +1,13 @@
 import { useParams } from "next/navigation";
-import * as register from "./register";
+import * as participant from "./participant";
 import * as judge from "./judge";
 import * as superadmin from "./superadmin";
 import * as admin from "./admin";
 
-type slugs = "register";
+type slugs = "participant" | "judge" | "superadmin" | "admin";
 
 const FIELDS = {
-  register,
+  participant,
   judge,
   superadmin,
   admin,
