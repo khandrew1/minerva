@@ -1,0 +1,50 @@
+[
+    {
+        "id": 0,
+        "firstname": "Ava",
+        "lastname": "Wilson",
+        "email": "ava.wilson@example.com",
+        "telephone": "+1 555-0200",
+        "discord": "avaW#3398",
+        "major": "Computer Science",
+        "age": "27",
+        "grade": "Staff",
+        "team": "Leadership",
+        "gender": "Female",
+        "shirt": "S",
+        "terms": true,
+        "mlh": true
+    },
+    {
+        "id": 1,
+        "firstname": "Lucas",
+        "lastname": "Garcia",
+        "email": "lucas.garcia@example.com",
+        "telephone": "+1 555-0201",
+        "discord": "lucasG#8842",
+        "major": "Information Systems",
+        "age": "30",
+        "grade": "Staff",
+        "team": "Operations",
+        "gender": "Male",
+        "shirt": "M",
+        "terms": true,
+        "mlh": false
+    },
+    {
+        "id": 2,
+        "firstname": "Sophia",
+        "lastname": "Miller",
+        "email": "sophia.miller@example.com",
+        "telephone": "+1 555-0202",
+        "discord": "sophiaM#1204",
+        "major": "Human-Computer Interaction",
+        "age": "29",
+        "grade": "Staff",
+        "team": "Product",
+        "gender": "Female",
+        "shirt": "XS",
+        "terms": true,
+        "mlh": true
+    }
+]

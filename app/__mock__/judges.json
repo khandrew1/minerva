@@ -1,0 +1,44 @@
+[
+    {
+        "id": 0,
+        "firstname": "Mason",
+        "lastname": "Rodriguez",
+        "email": "mason.rodriguez@example.com",
+        "telephone": "+1 555-0300",
+        "affiliation": "Industry",
+        "title": "Senior Engineer",
+        "organization": "TechCorp",
+        "gender": "Male",
+        "shirt": "L",
+        "terms": true,
+        "mlh": false
+    },
+    {
+        "id": 1,
+        "firstname": "Isabella",
+        "lastname": "Lopez",
+        "email": "isabella.lopez@example.com",
+        "telephone": "+1 555-0301",
+        "affiliation": "Academia",
+        "title": "Associate Professor",
+        "organization": "State University",
+        "gender": "Female",
+        "shirt": "M",
+        "terms": true,
+        "mlh": true
+    },
+    {
+        "id": 2,
+        "firstname": "Logan",
+        "lastname": "Hernandez",
+        "email": "logan.hernandez@example.com",
+        "telephone": "+1 555-0302",
+        "affiliation": "Industry",
+        "title": "Product Manager",
+        "organization": "WebApps Inc",
+        "gender": "Male",
+        "shirt": "XL",
+        "terms": true,
+        "mlh": false
+    }
+]

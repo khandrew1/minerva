@@ -1,0 +1,92 @@
+[
+    {
+        "id": 0,
+        "firstname": "Liam",
+        "lastname": "Anderson",
+        "email": "liam.anderson@example.com",
+        "discord": "liamA#4821",
+        "shirt": "M",
+        "status": "PENDING"
+    },
+    {
+        "id": 1,
+        "firstname": "Emma",
+        "lastname": "Johnson",
+        "email": "emma.johnson@example.com",
+        "discord": "emmaJ#1934",
+        "shirt": "S",
+        "status": "PENDING"
+    },
+    {
+        "id": 2,
+        "firstname": "Noah",
+        "lastname": "Martinez",
+        "email": "noah.martinez@example.com",
+        "discord": "noahM#7720",
+        "shirt": "L",
+        "status": "PENDING"
+    },
+    {
+        "id": 3,
+        "firstname": "Olivia",
+        "lastname": "Brown",
+        "email": "olivia.brown@example.com",
+        "discord": "oliviaB#5409",
+        "shirt": "M",
+        "status": "PENDING"
+    },
+    {
+        "id": 4,
+        "firstname": "Ethan",
+        "lastname": "Davis",
+        "email": "ethan.davis@example.com",
+        "discord": "ethanD#6217",
+        "shirt": "XL",
+        "status": "PENDING"
+    },
+    {
+        "id": 5,
+        "firstname": "Ava",
+        "lastname": "Wilson",
+        "email": "ava.wilson@example.com",
+        "discord": "avaW#3398",
+        "shirt": "S",
+        "status": "PENDING"
+    },
+    {
+        "id": 6,
+        "firstname": "Lucas",
+        "lastname": "Garcia",
+        "email": "lucas.garcia@example.com",
+        "discord": "lucasG#8842",
+        "shirt": "M",
+        "status": "PENDING"
+    },
+    {
+        "id": 7,
+        "firstname": "Sophia",
+        "lastname": "Miller",
+        "email": "sophia.miller@example.com",
+        "discord": "sophiaM#1204",
+        "shirt": "XS",
+        "status": "PENDING"
+    },
+    {
+        "id": 8,
+        "firstname": "Mason",
+        "lastname": "Rodriguez",
+        "email": "mason.rodriguez@example.com",
+        "discord": "masonR#9001",
+        "shirt": "L",
+        "status": "PENDING"
+    },
+    {
+        "id": 9,
+        "firstname": "Isabella",
+        "lastname": "Lopez",
+        "email": "isabella.lopez@example.com",
+        "discord": "bellaL#4110",
+        "shirt": "M",
+        "status": "PENDING"
+    }
+]
