@@ -2,9 +2,9 @@ import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
 
 export const getJudge = query({
-  args: { id: v.id("judge") },
+  args: { id: v.id("judges") },
   handler: async (ctx, { id }) => {
-    const judge = await ctx.db.get("judge", id);
+    const judge = await ctx.db.get("judges", id);
     if (!judge) return null;
     return { id: judge._id, user: judge };
   },
@@ -13,7 +13,7 @@ export const getJudge = query({
 export const getJudges = query({
   args: {},
   handler: async (ctx) => {
-    const judges = await ctx.db.query("judge").collect();
+    const judges = await ctx.db.query("judges").collect();
     return judges.map((judge) => ({ id: judge._id, user: judge }));
   },
 });
@@ -33,7 +33,7 @@ export const addJudge = mutation({
     }),
   },
   handler: async (ctx, { user }) => {
-    const id = await ctx.db.insert("judge", {
+    const id = await ctx.db.insert("judges", {
       first_name: user.first_name,
       last_name: user.last_name,
       email: user.email,
@@ -45,14 +45,14 @@ export const addJudge = mutation({
       organization: user.organization,
     });
 
-    const created = await ctx.db.get("judge", id);
+    const created = await ctx.db.get("judges", id);
     return { id, user: created };
   },
 });
 
 export const updateJudge = mutation({
   args: {
-    id: v.id("judge"),
+    id: v.id("judges"),
     updates: v.object({
       first_name: v.string(),
       last_name: v.string(),
@@ -67,14 +67,14 @@ export const updateJudge = mutation({
   },
   handler: async (ctx, { id, updates }) => {
     await ctx.db.patch(id, updates);
-    const judge = await ctx.db.get("judge", id);
+    const judge = await ctx.db.get("judges", id);
     if (!judge) return null;
     return { id: judge._id, user: judge };
   },
 });
 
 export const deleteJudge = mutation({
-  args: { id: v.id("judge") },
+  args: { id: v.id("judges") },
   handler: async (ctx, { id }) => {
     await ctx.db.delete(id);
     return { success: true };

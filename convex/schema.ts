@@ -32,7 +32,7 @@ export default defineSchema({
     mlh_marketing: v.boolean(),
   }),
 
-  judge: defineTable({
+  judges: defineTable({
     first_name: v.string(),
     last_name: v.string(),
     email: v.string(),
@@ -44,7 +44,7 @@ export default defineSchema({
     organization: v.string(),
   }),
 
-  superadmin: defineTable({
+  superadmins: defineTable({
     first_name: v.string(),
     last_name: v.string(),
     email: v.string(),
