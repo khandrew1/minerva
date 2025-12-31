@@ -1,7 +1,7 @@
 import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
 
-export const getSuperadmin = query({
+export const getbyid = query({
   args: { id: v.id("superadmins") },
   handler: async (ctx, { id }) => {
     const superadmin = await ctx.db.get("superadmins", id);
@@ -10,7 +10,7 @@ export const getSuperadmin = query({
   },
 });
 
-export const getSuperadmins = query({
+export const get = query({
   args: {},
   handler: async (ctx) => {
     const list = await ctx.db.query("superadmins").collect();
@@ -18,7 +18,7 @@ export const getSuperadmins = query({
   },
 });
 
-export const addSuperadmin = mutation({
+export const add = mutation({
   args: {
     user: v.object({
       first_name: v.string(),
@@ -54,7 +54,7 @@ export const addSuperadmin = mutation({
   },
 });
 
-export const updateSuperadmin = mutation({
+export const update = mutation({
   args: {
     id: v.id("superadmins"),
     updates: v.object({
@@ -79,7 +79,7 @@ export const updateSuperadmin = mutation({
   },
 });
 
-export const deleteSuperadmin = mutation({
+export const remove = mutation({
   args: { id: v.id("superadmins") },
   handler: async (ctx, { id }) => {
     await ctx.db.delete(id);
