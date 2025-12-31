@@ -10,6 +10,7 @@ import Fields from "./fields";
 import favicon from "@/app/favicon.ico";
 import { useFields } from "./fields/useFields";
 import Image from "next/image";
+import { ConvexClientProvider } from "../../lib/convex-provider";
 
 const Form = () => {
   const { schema, defaultValues } = useFields();
@@ -38,14 +39,16 @@ const Form = () => {
   });
 
   return (
-    <div className="flex justify-center flex-col items-center gap-4">
-      <Image src={favicon} alt="logo" height={100} />
-      <Card className="w-full sm:max-w-md">
-        <Header />
-        <Fields form={form} />
-        <Footer />
-      </Card>
-    </div>
+    <ConvexClientProvider>
+      <div className="flex justify-center flex-col items-center gap-4">
+        <Image src={favicon} alt="logo" height={100} />
+        <Card className="w-full sm:max-w-md">
+          <Header />
+          <Fields form={form} />
+          <Footer />
+        </Card>
+      </div>
+    </ConvexClientProvider>
   );
 };
 
