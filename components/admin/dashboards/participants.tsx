@@ -23,7 +23,7 @@ import { IconDotsVertical } from "@tabler/icons-react";
 import { ColumnDef } from "@tanstack/react-table";
 import { z } from "zod";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { shirts } from "@/components/forms/data/information";
+import { shirts } from "@/data/information";
 
 export const metadata = {
   title: "Participants",

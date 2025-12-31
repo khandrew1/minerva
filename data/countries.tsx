@@ -1,4 +1,4 @@
-export const countries: string[] = [
+export const countries = [
   "United States of America",
   "Afghanistan",
   "Albania",
@@ -194,4 +194,4 @@ export const countries: string[] = [
   "Yemen",
   "Zambia",
   "Zimbabwe",
-];
+] as const;

@@ -1,8 +1,8 @@
-export const shirts: string[] = ["XS", "S", "M", "L", "XL", "XXL"];
+export const shirts = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 
-export const affiliations: string[] = ["Professor", "Industry", "Student"];
+export const affiliations = ["Professor", "Industry", "Student"] as const;
 
-export const teams: string[] = [
+export const teams = [
   "Director",
   "Sponsorship",
   "Software",
@@ -10,9 +10,9 @@ export const teams: string[] = [
   "Marketing",
   "Recruitment",
   "UIUX",
-];
+] as const;
 
-export const grades: string[] = [
+export const grades = [
   "Less than High School",
   "High School",
   "Undergraduate",
@@ -22,11 +22,11 @@ export const grades: string[] = [
   "Post Doctorate",
   "I'm not currently a student",
   "Prefer not to answer",
-];
+] as const;
 
-export const genders: string[] = ["Female", "Male", "Nonbinary", "Other"];
+export const genders = ["Female", "Male", "Nonbinary", "Other"] as const;
 
-export const ages: string[] = [
+export const ages = [
   "<16",
   "16",
   "17",
@@ -36,9 +36,9 @@ export const ages: string[] = [
   "21",
   "22",
   "23+",
-];
+] as const;
 
-export const majors: string[] = [
+export const majors = [
   "Accounting",
   "Africana Studies",
   "Anthropology",
@@ -105,4 +105,4 @@ export const majors: string[] = [
   "Theatre",
   "Women's Studies",
   "Other",
-];
+] as const;

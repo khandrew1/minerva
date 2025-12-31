@@ -1,4 +1,4 @@
-export const schools: string[] = [
+export const schools = [
   "University of California, Riverside",
   "Aalto University",
   "Aarhus University",
@@ -2175,4 +2175,4 @@ export const schools: string[] = [
   "ZespÃ³Å‚ SzkÃ³Å‚ nr 1 im. Jana PawÅ‚a II w Przysusze",
   "ZespÃ³Å‚ szkÃ³Å‚ nr 1 im. StanisÅ‚awa Staszica w Bochni",
   "ZespÃ³Å‚ SzkÃ³Å‚ Nr.2 im. Jana PawÅ‚a II w Miechowie",
-];
+] as const;
