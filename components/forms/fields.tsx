@@ -1,10 +1,26 @@
 import { CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { useFields } from "./fields/useFields";
+import { useForm } from "@tanstack/react-form";
+import { toast } from "sonner";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const Fields = ({ form }: { form: any }) => {
-  const { fields, metadata } = useFields();
+const Fields = () => {
+  const {
+    form: { fields, metadata, schema, defaultValues },
+    onSubmit,
+  } = useFields();
+
+  const form = useForm({
+    defaultValues,
+    validators: {
+      onSubmit: schema,
+    },
+    onSubmit: async ({ value }) => {
+      console.log("hello world", value);
+      onSubmit(value);
+      toast.success("Thank you for submitting");
+    },
+  });
 
   return (
     <CardContent>
@@ -12,12 +28,14 @@ const Fields = ({ form }: { form: any }) => {
         id={metadata.id}
         onSubmit={(e) => {
           e.preventDefault();
-          form.handleSubmit();
+          e.stopPropagation();
+          void form.handleSubmit();
         }}
       >
         <FieldGroup>
           {fields.map(({ name, children }, key) => (
-            <form.Field name={name} children={children} key={key} />
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            <form.Field name={name as any} children={children} key={key} />
           ))}
         </FieldGroup>
       </form>

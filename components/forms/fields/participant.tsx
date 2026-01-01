@@ -434,7 +434,6 @@ export const fields = [
               value={field.state.value}
               onCheckedChange={field.handleChange}
               id="terms"
-              defaultChecked
             />
             <div className="grid gap-2">
               <Label htmlFor="terms">Accept terms and conditions</Label>
@@ -463,7 +462,6 @@ export const fields = [
               value={field.state.value}
               onCheckedChange={field.handleChange}
               id="terms"
-              defaultChecked
             />
             <div className="grid gap-2">
               <Label htmlFor="terms">Subscribe to MLH</Label>

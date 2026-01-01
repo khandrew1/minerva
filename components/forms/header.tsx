@@ -3,7 +3,9 @@ import { useFields } from "./fields/useFields";
 
 const Header = () => {
   const {
-    metadata: { title, description },
+    form: {
+      metadata: { title, description },
+    },
   } = useFields();
 
   return (

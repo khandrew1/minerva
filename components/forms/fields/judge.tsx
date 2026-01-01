@@ -59,8 +59,6 @@ export const schema = z.object({
   shirt: z.literal(shirts, "Please select a valid shirt size."),
 
   terms: z.literal(true, "You must accept the terms and conditions."),
-
-  mlh: z.boolean(),
 });
 
 export const fields = [
@@ -304,42 +302,12 @@ export const fields = [
               value={field.state.value}
               onCheckedChange={field.handleChange}
               id="terms"
-              defaultChecked
             />
             <div className="grid gap-2">
               <Label htmlFor="terms">Accept terms and conditions</Label>
               <p className="text-muted-foreground text-sm">
                 By clicking this checkbox, you agree to the terms and
                 conditions.
-              </p>
-            </div>
-          </div>
-          {isInvalid && <FieldError errors={field.state.meta.errors} />}
-        </Field>
-      );
-    },
-  },
-  {
-    name: "mlh",
-    children: (field: any) => {
-      const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
-      return (
-        <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Major League Hacking</FieldLabel>
-
-          <div className="flex items-start gap-3">
-            <Checkbox
-              name={field.name}
-              value={field.state.value}
-              onCheckedChange={field.handleChange}
-              id="terms"
-              defaultChecked
-            />
-            <div className="grid gap-2">
-              <Label htmlFor="terms">Subscribe to MLH</Label>
-              <p className="text-muted-foreground text-sm">
-                I authorize MLH to send me occasional emails about relevant
-                events, career opportunities, and community announcements.
               </p>
             </div>
           </div>
@@ -361,5 +329,4 @@ export const defaultValues = {
   gender: "",
   shirt: "",
   terms: false,
-  mlh: false,
 };

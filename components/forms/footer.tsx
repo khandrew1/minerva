@@ -5,7 +5,9 @@ import { useFields } from "./fields/useFields";
 
 const Footer = () => {
   const {
-    metadata: { id },
+    form: {
+      metadata: { id },
+    },
   } = useFields();
 
   return (
