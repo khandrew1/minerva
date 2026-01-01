@@ -1,7 +1,7 @@
-import { AppSidebar } from "@/components/admin/sidebar";
-import { SiteHeader } from "@/components/admin/header";
+import { AppSidebar } from "@/components/dashboards/sidebar";
+import { SiteHeader } from "@/components/dashboards/header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import Dashboard from "@/components/admin/dashboard";
+import Dashboard from "@/components/dashboards/dashboard";
 
 export default function Page() {
   return (
