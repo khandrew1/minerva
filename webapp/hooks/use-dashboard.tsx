@@ -3,9 +3,9 @@
 import { useParams } from "next/navigation";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import * as participants from "./participants";
-import * as judges from "./judges";
-import * as superadmins from "./superadmins";
+import * as participants from "../components/dashboards/dashboards/participants";
+import * as judges from "../components/dashboards/dashboards/judges";
+import * as superadmins from "../components/dashboards/dashboards/superadmins";
 
 type slugs = "participants" | "judges" | "superadmins";
 

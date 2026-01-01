@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { useDashboard } from "./dashboards/useDashboard";
+import { useDashboard } from "../../hooks/use-dashboard";
 
 export function SiteHeader() {
   const {

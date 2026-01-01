@@ -3,9 +3,9 @@
 import { useParams } from "next/navigation";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import * as participant from "./participant";
-import * as judge from "./judge";
-import * as superadmin from "./superadmin";
+import * as participant from "../components/forms/fields/participant";
+import * as judge from "../components/forms/fields/judge";
+import * as superadmin from "../components/forms/fields/superadmin";
 
 type slugs = "participant" | "judge" | "superadmin";
 

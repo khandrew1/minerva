@@ -2,7 +2,7 @@
 import { CardFooter } from "../ui/card";
 import { Field } from "../ui/field";
 import { Button } from "../ui/button";
-import { useFields } from "./fields/useFields";
+import { useFields } from "../../hooks/use-fields";
 
 const Footer = () => {
   const {

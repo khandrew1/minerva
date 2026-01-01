@@ -1,5 +1,5 @@
 "use client";
-import { useDashboard } from "./dashboards/useDashboard";
+import { useDashboard } from "../../hooks/use-dashboard";
 import { DataTable } from "./datatable";
 
 const Dashboard = () => {
