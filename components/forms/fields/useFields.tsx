@@ -35,8 +35,8 @@ export const useFields = () => {
       case "participant":
         return add({
           user: {
-            first_name: value.firstname as string,
-            last_name: value.lastname as string,
+            firstname: value.firstname as string,
+            lastname: value.lastname as string,
             email: value.email as string,
             telephone: value.telephone as string,
             gender: value.gender as string,
@@ -54,8 +54,8 @@ export const useFields = () => {
       case "judge":
         return add({
           user: {
-            first_name: value.firstname as string,
-            last_name: value.lastname as string,
+            firstname: value.firstname as string,
+            lastname: value.lastname as string,
             email: value.email as string,
             telephone: value.telephone as string,
             gender: value.gender as string,
@@ -69,8 +69,8 @@ export const useFields = () => {
       case "admin":
         return add({
           user: {
-            first_name: value.firstname as string,
-            last_name: value.lastname as string,
+            firstname: value.firstname as string,
+            lastname: value.lastname as string,
             email: value.email as string,
             telephone: value.telephone as string,
             gender: value.gender as string,
@@ -86,8 +86,8 @@ export const useFields = () => {
       case "superadmin":
         return add({
           user: {
-            first_name: value.firstname as string,
-            last_name: value.lastname as string,
+            firstname: value.firstname as string,
+            lastname: value.lastname as string,
             email: value.email as string,
             telephone: value.telephone as string,
             gender: value.gender as string,

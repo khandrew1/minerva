@@ -3,8 +3,8 @@ import { v } from "convex/values";
 
 export default defineSchema({
   admins: defineTable({
-    first_name: v.string(),
-    last_name: v.string(),
+    firstname: v.string(),
+    lastname: v.string(),
     email: v.string(),
     telephone: v.string(),
     gender: v.string(),
@@ -17,8 +17,8 @@ export default defineSchema({
   }),
 
   participants: defineTable({
-    first_name: v.string(),
-    last_name: v.string(),
+    firstname: v.string(),
+    lastname: v.string(),
     email: v.string(),
     telephone: v.string(),
     gender: v.string(),
@@ -33,8 +33,8 @@ export default defineSchema({
   }),
 
   judges: defineTable({
-    first_name: v.string(),
-    last_name: v.string(),
+    firstname: v.string(),
+    lastname: v.string(),
     email: v.string(),
     telephone: v.string(),
     gender: v.string(),
@@ -45,8 +45,8 @@ export default defineSchema({
   }),
 
   superadmins: defineTable({
-    first_name: v.string(),
-    last_name: v.string(),
+    firstname: v.string(),
+    lastname: v.string(),
     email: v.string(),
     telephone: v.string(),
     gender: v.string(),

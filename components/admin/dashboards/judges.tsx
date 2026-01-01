@@ -143,15 +143,6 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
     ),
   },
   {
-    accessorKey: "mlh",
-    header: () => <div>MLH</div>,
-    cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
-        {row.original.mlh ? "Yes" : "No"}
-      </Badge>
-    ),
-  },
-  {
     id: "actions",
     cell: () => (
       <DropdownMenu>

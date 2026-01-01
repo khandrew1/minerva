@@ -24,8 +24,8 @@ export type School = (typeof schools)[number];
 
 export interface User {
   _id: ID;
-  first_name: string;
-  last_name: string;
+  firstname: string;
+  lastname: string;
   email: string;
   telephone: string;
   gender: Gender;

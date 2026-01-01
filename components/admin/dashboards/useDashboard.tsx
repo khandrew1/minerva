@@ -30,8 +30,6 @@ export const useDashboard = () => {
 
   const data = useQuery(QUERIES[slug]);
 
-  console.log(data ?? []);
-
   return {
     dashboard: DASHBOARDS[slug],
     data: data ?? [],
