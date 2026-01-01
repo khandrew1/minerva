@@ -48,7 +48,18 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState } from "react";
 
-export function DataTable({ data, columns }) {
+import type { ColumnDef } from "@tanstack/react-table";
+
+export interface DataTableProps<T extends { _id: string }> {
+  data: T[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  columns: ColumnDef<T, any>[];
+}
+
+export function DataTable<T extends { _id: string }>({
+  data,
+  columns,
+}: DataTableProps<T>) {
   const [rowSelection, setRowSelection] = useState({});
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);

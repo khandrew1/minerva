@@ -50,6 +50,7 @@ export const add = mutation({
       school: user.school,
       grade: user.grade,
       mlh_marketing: user.mlh_marketing,
+      status: "PENDING",
     });
 
     const created = await ctx.db.get("participants", id);
@@ -89,5 +90,21 @@ export const remove = mutation({
   handler: async (ctx, { id }) => {
     await ctx.db.delete(id);
     return { success: true };
+  },
+});
+
+export const setStatus = mutation({
+  args: {
+    id: v.id("participants"),
+    status: v.union(
+      v.literal("PENDING"),
+      v.literal("ACCEPTED"),
+      v.literal("REJECTED")
+    ),
+  },
+  handler: async (ctx, { id, status }) => {
+    await ctx.db.patch(id, { status });
+
+    return { status: "success" };
   },
 });

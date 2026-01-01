@@ -42,6 +42,7 @@ export const add = mutation({
       affiliation: user.affiliation,
       title: user.title,
       organization: user.organization,
+      status: "PENDING",
     });
 
     const created = await ctx.db.get("judges", id);
@@ -77,5 +78,20 @@ export const remove = mutation({
   handler: async (ctx, { id }) => {
     await ctx.db.delete(id);
     return { success: true };
+  },
+});
+
+export const setStatus = mutation({
+  args: {
+    id: v.id("judges"),
+    status: v.union(
+      v.literal("PENDING"),
+      v.literal("ACCEPTED"),
+      v.literal("REJECTED")
+    ),
+  },
+  handler: async (ctx, { id, status }) => {
+    await ctx.db.patch(id, { status });
+    return { status: "success" };
   },
 });

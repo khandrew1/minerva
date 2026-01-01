@@ -14,6 +14,7 @@ export default defineSchema({
     age: v.number(),
     grade: v.string(),
     team: v.string(),
+    status: v.string(),
   }),
 
   participants: defineTable({
@@ -30,6 +31,7 @@ export default defineSchema({
     school: v.string(),
     grade: v.string(),
     mlh_marketing: v.boolean(),
+    status: v.string(),
   }),
 
   judges: defineTable({
@@ -42,6 +44,7 @@ export default defineSchema({
     affiliation: v.string(),
     title: v.string(),
     organization: v.string(),
+    status: v.string(),
   }),
 
   superadmins: defineTable({
@@ -56,5 +59,6 @@ export default defineSchema({
     age: v.number(),
     grade: v.string(),
     team: v.string(),
+    status: v.string(),
   }),
 });

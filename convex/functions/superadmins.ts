@@ -46,6 +46,7 @@ export const add = mutation({
       age: user.age,
       grade: user.grade,
       team: user.team,
+      status: "PENDING",
     });
 
     const created = await ctx.db.get("superadmins", id);
@@ -83,5 +84,20 @@ export const remove = mutation({
   handler: async (ctx, { id }) => {
     await ctx.db.delete(id);
     return { success: true };
+  },
+});
+
+export const setStatus = mutation({
+  args: {
+    id: v.id("superadmins"),
+    status: v.union(
+      v.literal("PENDING"),
+      v.literal("ACCEPTED"),
+      v.literal("REJECTED")
+    ),
+  },
+  handler: async (ctx, { id, status }) => {
+    await ctx.db.patch(id, { status });
+    return { status: "success" };
   },
 });
