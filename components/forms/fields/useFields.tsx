@@ -6,22 +6,19 @@ import { api } from "@/convex/_generated/api";
 import * as participant from "./participant";
 import * as judge from "./judge";
 import * as superadmin from "./superadmin";
-import * as admin from "./admin";
 
-type slugs = "participant" | "judge" | "superadmin" | "admin";
+type slugs = "participant" | "judge" | "superadmin";
 
 const FIELDS = {
   participant,
   judge,
   superadmin,
-  admin,
 };
 
 const MUTATIONS = {
   participant: api.functions.participants.add,
   judge: api.functions.judges.add,
   superadmin: api.functions.superadmins.add,
-  admin: api.functions.admins.add,
 } as const;
 
 export const useFields = () => {
@@ -63,23 +60,6 @@ export const useFields = () => {
             affiliation: value.affiliation as string,
             title: value.title as string,
             organization: value.organization as string,
-          },
-        });
-
-      case "admin":
-        return add({
-          user: {
-            firstname: value.firstname as string,
-            lastname: value.lastname as string,
-            email: value.email as string,
-            telephone: value.telephone as string,
-            gender: value.gender as string,
-            shirt: value.shirt as string,
-            discord: value.discord as string,
-            major: value.major as string,
-            age: Number(value.age as string | number),
-            grade: value.grade as string,
-            team: value.team as string,
           },
         });
 

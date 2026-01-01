@@ -39,11 +39,6 @@ const data = {
       icon: IconListDetails,
     },
     {
-      title: "Admins",
-      url: "/dashboards/admins",
-      icon: IconListDetails,
-    },
-    {
       title: "Judges",
       url: "/dashboards/judges",
       icon: IconListDetails,
@@ -51,16 +46,6 @@ const data = {
     {
       title: "Participants",
       url: "/dashboards/participants",
-      icon: IconListDetails,
-    },
-    {
-      title: "Mentors",
-      url: "/dashboards/mentors",
-      icon: IconListDetails,
-    },
-    {
-      title: "Volunteers",
-      url: "/dashboards/volunteers",
       icon: IconListDetails,
     },
   ],
