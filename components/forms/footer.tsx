@@ -9,8 +9,6 @@ const Footer = () => {
     form: { metadata },
   } = useFields();
 
-  console.log("id from footer", metadata.id);
-
   return (
     <CardFooter>
       <Field orientation="horizontal" className="justify-center">
