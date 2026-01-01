@@ -10,7 +10,6 @@ const Dashboard = () => {
 
   if (data === undefined) return <div>Loading...</div>;
 
-  console.log(data);
   return <DataTable columns={columns} data={data} />;
 };
 
