@@ -5,7 +5,9 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useDashboard } from "./dashboards/useDashboard";
 
 export function SiteHeader() {
-  const { metadata } = useDashboard();
+  const {
+    dashboard: { metadata },
+  } = useDashboard();
 
   return (
     <header className="flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">

@@ -13,8 +13,7 @@ export const getbyid = query({
 export const get = query({
   args: {},
   handler: async (ctx) => {
-    const judges = await ctx.db.query("judges").collect();
-    return judges.map((judge) => ({ id: judge._id, user: judge }));
+    return await ctx.db.query("judges").collect();
   },
 });
 

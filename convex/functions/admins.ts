@@ -14,12 +14,7 @@ export const getbyid = query({
 export const get = query({
   args: {},
   handler: async (ctx) => {
-    const admins = await ctx.db.query("admins").collect();
-    return await Promise.all(
-      admins.map((admin) => {
-        return { id: admin._id, user: admin };
-      })
-    );
+    return await ctx.db.query("admins").collect();
   },
 });
 

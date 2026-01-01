@@ -54,8 +54,6 @@ export function DataTable() {
     dashboard: { columns },
     data,
   } = useDashboard();
-
-  const [items, setItems] = useState(() => data ?? []);
   const [rowSelection, setRowSelection] = useState({});
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -66,7 +64,7 @@ export function DataTable() {
   });
 
   const table = useReactTable({
-    data: items,
+    data,
     columns,
     state: {
       sorting,
