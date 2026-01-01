@@ -1,3 +1,4 @@
+"use client";
 import { CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { useFields } from "./fields/useFields";
@@ -11,14 +12,13 @@ const Fields = () => {
   } = useFields();
 
   const form = useForm({
-    defaultValues,
+    defaultValues: defaultValues,
     validators: {
       onSubmit: schema,
     },
     onSubmit: async ({ value }) => {
-      console.log("hello world", value);
+      toast.success("Submitted Nicely");
       onSubmit(value);
-      toast.success("Thank you for submitting");
     },
   });
 
@@ -28,15 +28,16 @@ const Fields = () => {
         id={metadata.id}
         onSubmit={(e) => {
           e.preventDefault();
-          e.stopPropagation();
-          void form.handleSubmit();
+          form.handleSubmit();
         }}
       >
         <FieldGroup>
-          {fields.map(({ name, children }, key) => (
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            <form.Field name={name as any} children={children} key={key} />
-          ))}
+          <FieldGroup>
+            {fields.map(({ name, children }, key) => (
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              <form.Field name={name as any} children={children} key={key} />
+            ))}
+          </FieldGroup>
         </FieldGroup>
       </form>
     </CardContent>

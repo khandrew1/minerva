@@ -37,7 +37,7 @@ export const metadata = {
 };
 
 export const schema = z.object({
-  id: z.number(),
+  id: z.optional(z.number()),
   firstname: z
     .string()
     .min(2, "First name must be at least 2 characters.")
@@ -239,8 +239,8 @@ export const fields = [
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent position="item-aligned">
-              {ages.map((age) => (
-                <SelectItem key={age} value={age}>
+              {ages.map((age, index) => (
+                <SelectItem key={index} value={age}>
                   {age}
                 </SelectItem>
               ))}

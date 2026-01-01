@@ -1,3 +1,4 @@
+"use client";
 import { CardDescription, CardHeader, CardTitle } from "../ui/card";
 import { useFields } from "./fields/useFields";
 
