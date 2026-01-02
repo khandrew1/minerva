@@ -13,9 +13,9 @@ import {
   IconSettings,
 } from "@tabler/icons-react";
 
-import { NavMain } from "@/components/admin/sidebar/primary";
-import { NavSecondary } from "@/components/admin/sidebar/secondary";
-import { NavUser } from "@/components/admin/sidebar/user";
+import { NavMain } from "@/components/dashboards/sidebar/primary";
+import { NavSecondary } from "@/components/dashboards/sidebar/secondary";
+import { NavUser } from "@/components/dashboards/sidebar/user";
 import {
   Sidebar,
   SidebarContent,
