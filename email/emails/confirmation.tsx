@@ -2,13 +2,13 @@ import Template from "./template";
 import { Text } from "@react-email/components";
 import config from "../../tenants/designverse.json";
 
-interface props {
+interface ConfirmationProps {
   name: string;
   position: string;
   preview: string;
 }
 
-const Confirmation = ({ name, position, preview }: props) => {
+const Confirmation = ({ name, position, preview }: ConfirmationProps) => {
   return (
     <Template name={name} preview={preview}>
       <Text>

@@ -1,9 +1,12 @@
 {
     "name": "DesignVerse",
-    "domain": "designverse.com",
-    "discord": "https://discord.gg/designverse",
-    "email": "hello@designverse.com",
-    "instagram": "@designverse",
-    "linkedin": "designverse-linkedin",
-    "heart": "❤️"
+    "domain": "https://www.designverseucr.org",
+    "discord": "https://discord.com/invite/MmSvY3tu",
+    "email_address": "designverseucr@gmail.com",
+    "instagram": "https://www.instagram.com/designverseucr",
+    "linkedin": "https://www.linkedin.com/company/designverseucr/",
+    "heart": "❤️",
+    "email": {
+        "logo": "https://www.designverseucr.org/_next/static/media/dv_logo.b170a000.svg"
+    }
 }

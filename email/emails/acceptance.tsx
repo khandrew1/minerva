@@ -2,13 +2,13 @@ import Template from "./template";
 import { Button, Section, Text } from "@react-email/components";
 import config from "../../tenants/designverse.json";
 
-interface props {
+interface AcceptanceProps {
   name: string;
   position: string;
   preview: string;
 }
 
-const Acceptance = ({ name, position, preview }: props) => {
+const Acceptance = ({ name, position, preview }: AcceptanceProps) => {
   return (
     <Template name={name} preview={preview}>
       <Text>

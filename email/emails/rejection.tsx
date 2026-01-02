@@ -2,13 +2,13 @@ import Template from "./template";
 import { Text } from "@react-email/components";
 import config from "../../tenants/designverse.json";
 
-interface props {
+interface RejectionProps {
   name: string;
   position: string;
   preview: string;
 }
 
-const Rejection = ({ name, position, preview }: props) => {
+const Rejection = ({ name, position, preview }: RejectionProps) => {
   return (
     <Template name={name} preview={preview}>
       <Text>
@@ -18,7 +18,7 @@ const Rejection = ({ name, position, preview }: props) => {
       </Text>
       <Text>
         However, we loved getting to know you and hope that you apply next year.
-        If you have any questions, please reach out at {config.email}
+        If you have any questions, please reach out at {config.email_address}
       </Text>
     </Template>
   );
