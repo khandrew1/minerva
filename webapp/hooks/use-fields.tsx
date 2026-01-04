@@ -63,15 +63,6 @@ export const useFields = () => {
           country: value.country as string,
         });
 
-        posthog.capture("participant_registration_submitted", {
-          form_type: "participant",
-          school: value.school as string,
-          major: value.major as string,
-          grade: value.grade as string,
-          country: value.country as string,
-          mlh_marketing_opted_in: Boolean(value.mlh),
-        });
-
         return result;
       }
 
@@ -95,13 +86,6 @@ export const useFields = () => {
           email: email,
           name: `${firstname} ${lastname}`,
           user_type: "judge",
-          organization: value.organization as string,
-          title: value.title as string,
-        });
-
-        posthog.capture("judge_application_submitted", {
-          form_type: "judge",
-          affiliation: value.affiliation as string,
           organization: value.organization as string,
           title: value.title as string,
         });
@@ -133,13 +117,6 @@ export const useFields = () => {
           user_type: "superadmin",
           team: value.team as string,
           major: value.major as string,
-        });
-
-        posthog.capture("superadmin_registration_submitted", {
-          form_type: "superadmin",
-          team: value.team as string,
-          major: value.major as string,
-          grade: value.grade as string,
         });
 
         return result;
