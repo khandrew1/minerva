@@ -6,7 +6,6 @@ import { api } from "@/convex/_generated/api";
 import * as participant from "../components/forms/fields/participant";
 import * as judge from "../components/forms/fields/judge";
 import * as superadmin from "../components/forms/fields/superadmin";
-import posthog from "posthog-js";
 
 type slugs = "participant" | "judge" | "superadmin";
 

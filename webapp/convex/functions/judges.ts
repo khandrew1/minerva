@@ -87,7 +87,7 @@ export const setStatus = mutation({
     status: v.union(
       v.literal("PENDING"),
       v.literal("ACCEPTED"),
-      v.literal("REJECTED")
+      v.literal("REJECTED"),
     ),
   },
   handler: async (ctx, { id, status }) => {
