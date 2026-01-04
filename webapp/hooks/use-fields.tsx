@@ -53,16 +53,6 @@ export const useFields = () => {
           },
         });
 
-        // Identify user and capture registration event
-        posthog.identify(email, {
-          email: email,
-          name: `${firstname} ${lastname}`,
-          user_type: "participant",
-          school: value.school as string,
-          major: value.major as string,
-          country: value.country as string,
-        });
-
         return result;
       }
 
@@ -79,15 +69,6 @@ export const useFields = () => {
             title: value.title as string,
             organization: value.organization as string,
           },
-        });
-
-        // Identify user and capture application event
-        posthog.identify(email, {
-          email: email,
-          name: `${firstname} ${lastname}`,
-          user_type: "judge",
-          organization: value.organization as string,
-          title: value.title as string,
         });
 
         return result;
@@ -108,15 +89,6 @@ export const useFields = () => {
             grade: value.grade as string,
             team: value.team as string,
           },
-        });
-
-        // Identify user and capture registration event
-        posthog.identify(email, {
-          email: email,
-          name: `${firstname} ${lastname}`,
-          user_type: "superadmin",
-          team: value.team as string,
-          major: value.major as string,
         });
 
         return result;
