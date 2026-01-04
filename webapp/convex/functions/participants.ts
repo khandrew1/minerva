@@ -1,6 +1,7 @@
 import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
 import * as Posthog from "../../lib/posthog";
+import * as Email from "../../lib/email";
 
 export const getbyid = query({
   args: { id: v.id("participants") },
@@ -57,6 +58,8 @@ export const add = mutation({
     const created = await ctx.db.get("participants", id);
     Posthog.pending("participant", user);
 
+    await Email.send("participant", "CONFIRMATION", created);
+
     return { id, user: created };
   },
 });
@@ -107,6 +110,16 @@ export const setStatus = mutation({
   },
   handler: async (ctx, { id, status }) => {
     await ctx.db.patch(id, { status });
+    const participant = await ctx.db.get("participants", id);
+
+    if (status === "ACCEPTED") {
+      Posthog.accepted("participant", participant);
+      await Email.send("participant", "ACCEPTANCE", participant);
+    } else if (status === "REJECTED") {
+      Posthog.rejected("participant", participant);
+      await Email.send("participant", "REJECTION", participant);
+    }
+
     return { status: "success" };
   },
 });

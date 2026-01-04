@@ -1,5 +1,7 @@
 import { User } from "@/convex/types";
 import posthog from "posthog-js";
+import { EmailPayload } from "./email";
+import { CreateEmailResponse } from "resend";
 
 type Role = "judge" | "participant" | "superadmin";
 
@@ -27,4 +29,16 @@ export const rejected = (role: Role, user: Partial<User>) => {
 
 export const deleted = (role: Role, user: Partial<User>) => {
   posthog.capture("user_deleted", getPayload(role, user));
+};
+
+export const email = (
+  email: string,
+  payload: EmailPayload & CreateEmailResponse
+) => {
+  posthog.capture("email", {
+    role: payload.position,
+    name: payload.name,
+    email: email,
+    type: payload.type,
+  });
 };
