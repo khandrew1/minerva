@@ -45,6 +45,12 @@ const SET_STATUS_MUTATIONS = {
   superadmins: api.functions.superadmins.setStatus,
 } as const;
 
+const SET_STATUS_MANY_MUTATIONS = {
+  participants: api.functions.participants.setStatusMany,
+  judges: api.functions.judges.setStatusMany,
+  superadmins: api.functions.superadmins.setStatusMany,
+} as const;
+
 export const useDashboard = () => {
   const { dashboard } = useParams<{ dashboard: slugs }>();
   const slug = dashboard;
@@ -55,6 +61,7 @@ export const useDashboard = () => {
   const onDeleteMany = useMutation(DELETE_MANY_MUTATIONS[slug]);
   const onUpdate = useMutation(UPDATE_MUTATIONS[slug]);
   const setStatus = useMutation(SET_STATUS_MUTATIONS[slug]);
+  const setStatusMany = useMutation(SET_STATUS_MANY_MUTATIONS[slug]);
 
   return {
     dashboard: DASHBOARDS[slug],
@@ -63,5 +70,6 @@ export const useDashboard = () => {
     onDeleteMany,
     onUpdate,
     setStatus,
+    setStatusMany,
   } as const;
 };

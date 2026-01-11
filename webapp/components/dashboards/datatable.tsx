@@ -46,7 +46,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
 import { User } from "@/convex/types";
 
@@ -68,6 +68,7 @@ export const DataTable = ({ dashboard }: any) => {
     onDeleteMany,
     onUpdate,
     setStatus,
+    setStatusMany,
   } = dashboard;
 
   const table = useReactTable<User>({
@@ -96,6 +97,8 @@ export const DataTable = ({ dashboard }: any) => {
       onDelete: (id) => onDelete(id),
       onUpdate: (obj) => onUpdate(obj),
       setStatus: (status) => setStatus(status),
+      setStatusMany: (ids: string[], status: string) =>
+        setStatusMany({ ids, status }),
     },
   });
 
@@ -105,6 +108,52 @@ export const DataTable = ({ dashboard }: any) => {
       className="w-full flex-col justify-start gap-6"
     >
       <div className="flex items-center justify-between px-4 lg:px-6">
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              const ids = table
+                .getSelectedRowModel()
+                .rows.map((row) => row.original._id);
+              table.options.meta?.setStatusMany(ids, "ACCEPTED");
+              setRowSelection({});
+            }}
+            disabled={table.getSelectedRowModel().rows.length === 0}
+            className="hover:bg-green-500 hover:text-white"
+          >
+            Accept
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              const ids = table
+                .getSelectedRowModel()
+                .rows.map((row) => row.original._id);
+              table.options.meta?.setStatusMany(ids, "PENDING");
+              setRowSelection({});
+            }}
+            disabled={table.getSelectedRowModel().rows.length === 0}
+          >
+            Pending
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              const ids = table
+                .getSelectedRowModel()
+                .rows.map((row) => row.original._id);
+              table.options.meta?.setStatusMany(ids, "REJECTED");
+              setRowSelection({});
+            }}
+            disabled={table.getSelectedRowModel().rows.length === 0}
+            className="hover:bg-red-500 hover:text-white"
+          >
+            Reject
+          </Button>
+        </div>
         <Label htmlFor="view-selector" className="sr-only">
           View
         </Label>
@@ -122,24 +171,12 @@ export const DataTable = ({ dashboard }: any) => {
             <SelectItem value="rejected">Rejected</SelectItem>
           </SelectContent>
         </Select>
-        <TabsList className="**:data-[slot=badge]:bg-muted-foreground/30 hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:px-1 @4xl/main:flex">
-          <TabsTrigger value="Pending">
-            Pending <Badge variant="secondary">3</Badge>
-          </TabsTrigger>
-          <TabsTrigger value="accepted">
-            Accepted <Badge variant="secondary">3</Badge>
-          </TabsTrigger>
-          <TabsTrigger value="key-personnel">
-            Rejected <Badge variant="secondary">2</Badge>
-          </TabsTrigger>
-        </TabsList>
         <div className="flex items-center gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
                 <IconLayoutColumns />
-                <span className="hidden lg:inline">Customize Columns</span>
-                <span className="lg:hidden">Columns</span>
+                <span>Columns</span>
                 <IconChevronDown />
               </Button>
             </DropdownMenuTrigger>
@@ -167,6 +204,7 @@ export const DataTable = ({ dashboard }: any) => {
                 })}
             </DropdownMenuContent>
           </DropdownMenu>
+
           <Button
             variant="outline"
             size="sm"
