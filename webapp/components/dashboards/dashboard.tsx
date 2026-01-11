@@ -3,14 +3,11 @@ import { useDashboard } from "../../hooks/use-dashboard";
 import { DataTable } from "./datatable";
 
 const Dashboard = () => {
-  const {
-    dashboard: { columns },
-    data,
-  } = useDashboard();
+  const dashboard = useDashboard();
 
-  if (data === undefined) return <div>Loading...</div>;
+  if (dashboard.data === undefined) return <div>Loading...</div>;
 
-  return <DataTable columns={columns} data={data} />;
+  return <DataTable dashboard={dashboard} />;
 };
 
 export default Dashboard;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useQuery } from "convex/react";
+import { useQuery, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import * as participants from "../components/dashboards/dashboards/participants";
 import * as judges from "../components/dashboards/dashboards/judges";
@@ -21,14 +21,39 @@ const QUERIES = {
   superadmins: api.functions.superadmins.get,
 } as const;
 
+const DELETE_MUTATIONS = {
+  participants: api.functions.participants.remove,
+  judges: api.functions.judges.remove,
+  superadmins: api.functions.superadmins.remove,
+} as const;
+
+const UPDATE_MUTATIONS = {
+  participants: api.functions.participants.update,
+  judges: api.functions.judges.update,
+  superadmins: api.functions.superadmins.update,
+} as const;
+
+const SET_STATUS_MUTATIONS = {
+  participants: api.functions.participants.setStatus,
+  judges: api.functions.judges.setStatus,
+  superadmins: api.functions.superadmins.setStatus,
+} as const;
+
 export const useDashboard = () => {
   const { dashboard } = useParams<{ dashboard: slugs }>();
   const slug = dashboard;
 
   const data = useQuery(QUERIES[slug]);
 
+  const onDelete = useMutation(DELETE_MUTATIONS[slug]);
+  const onUpdate = useMutation(UPDATE_MUTATIONS[slug]);
+  const setStatus = useMutation(SET_STATUS_MUTATIONS[slug]);
+
   return {
     dashboard: DASHBOARDS[slug],
     data: data ?? [],
+    onDelete,
+    onUpdate,
+    setStatus,
   } as const;
 };

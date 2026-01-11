@@ -14,6 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { resources, terms } from "../../../data/terms";
 import Link from "next/link";
 import { SquareArrowOutUpRight } from "lucide-react";
+import { STATUSES } from "@/data/status";
 
 export const metadata = {
   title: "Judge Application",
@@ -23,7 +24,7 @@ export const metadata = {
 };
 
 export const schema = z.object({
-  id: z.number(),
+  _id: z.optional(z.number()),
   firstname: z
     .string()
     .min(2, "First name must be at least 2 characters.")
@@ -59,6 +60,8 @@ export const schema = z.object({
   shirt: z.literal(shirts, "Please select a valid shirt size."),
 
   terms: z.literal(true, "You must accept the terms and conditions."),
+
+  status: z.literal(STATUSES),
 });
 
 export const fields = [

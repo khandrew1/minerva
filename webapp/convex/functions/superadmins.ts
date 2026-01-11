@@ -93,6 +93,16 @@ export const remove = mutation({
   },
 });
 
+export const deleteMany = mutation({
+  args: { ids: v.array(v.id("superadmins")) },
+  handler: async (ctx, { ids }) => {
+    for (const id of ids) {
+      await ctx.db.delete(id);
+    }
+    return { success: true };
+  },
+});
+
 export const setStatus = mutation({
   args: {
     id: v.id("superadmins"),

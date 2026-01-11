@@ -23,21 +23,13 @@ import { IconDotsVertical } from "@tabler/icons-react";
 import { ColumnDef } from "@tanstack/react-table";
 import { z } from "zod";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { shirts } from "@/data/information";
+import { schema as participantSchema } from "@/components/forms/fields/participant";
 
 export const metadata = {
   title: "Participants",
 };
 
-export const schema = z.object({
-  id: z.number(),
-  firstname: z.string(),
-  lastname: z.string(),
-  email: z.email(),
-  discord: z.string(),
-  shirt: z.enum(shirts),
-  status: z.enum(["PENDING", "ACCEPTED"]),
-});
+export const schema = participantSchema;
 
 function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
   const isMobile = useIsMobile();
@@ -150,7 +142,7 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
   },
   {
     id: "actions",
-    cell: () => (
+    cell: ({ table, row }) => (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
@@ -163,7 +155,14 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-32">
-          <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+          <DropdownMenuItem
+            variant="destructive"
+            onClick={() =>
+              table.options.meta?.onDelete(row.original._id as number)
+            }
+          >
+            Delete
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     ),

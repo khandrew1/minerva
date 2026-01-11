@@ -7,6 +7,7 @@ import {
   IconChevronsLeft,
   IconChevronsRight,
   IconLayoutColumns,
+  IconTrash,
 } from "@tabler/icons-react";
 import {
   flexRender,
@@ -48,18 +49,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState } from "react";
 
-import type { ColumnDef } from "@tanstack/react-table";
-
-export interface DataTableProps<T extends { _id: string }> {
-  data: T[];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  columns: ColumnDef<T, any>[];
-}
-
-export function DataTable<T extends { _id: string }>({
-  data,
-  columns,
-}: DataTableProps<T>) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const DataTable = ({ dashboard }: any) => {
   const [rowSelection, setRowSelection] = useState({});
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -68,6 +59,14 @@ export function DataTable<T extends { _id: string }>({
     pageIndex: 0,
     pageSize: 10,
   });
+
+  const {
+    data,
+    dashboard: { columns },
+    onDelete,
+    onUpdate,
+    setStatus,
+  } = dashboard;
 
   const table = useReactTable({
     data,
@@ -79,7 +78,6 @@ export function DataTable<T extends { _id: string }>({
       columnFilters,
       pagination,
     },
-    getRowId: (row) => row._id,
     enableRowSelection: true,
     onRowSelectionChange: setRowSelection,
     onSortingChange: setSorting,
@@ -92,6 +90,11 @@ export function DataTable<T extends { _id: string }>({
     getSortedRowModel: getSortedRowModel(),
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
+    meta: {
+      onDelete: (id) => onDelete(id),
+      onUpdate: (obj) => onUpdate(obj),
+      setStatus: (status) => setStatus(status),
+    },
   });
 
   return (
@@ -144,7 +147,7 @@ export function DataTable<T extends { _id: string }>({
                 .filter(
                   (column) =>
                     typeof column.accessorFn !== "undefined" &&
-                    column.getCanHide(),
+                    column.getCanHide()
                 )
                 .map((column) => {
                   return (
@@ -162,6 +165,16 @@ export function DataTable<T extends { _id: string }>({
                 })}
             </DropdownMenuContent>
           </DropdownMenu>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {}}
+            disabled={table.getSelectedRowModel().rows.length === 0}
+            className="hover:bg-red-500 hover:text-white"
+          >
+            <IconTrash />
+            <span className="hidden lg:inline ml-1">Delete</span>
+          </Button>
         </div>
       </div>
       <TabsContent
@@ -180,7 +193,7 @@ export function DataTable<T extends { _id: string }>({
                           ? null
                           : flexRender(
                               header.column.columnDef.header,
-                              header.getContext(),
+                              header.getContext()
                             )}
                       </TableHead>
                     );
@@ -200,7 +213,7 @@ export function DataTable<T extends { _id: string }>({
                       <TableCell key={cell.id}>
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext(),
+                          cell.getContext()
                         )}
                       </TableCell>
                     ))}
@@ -308,4 +321,4 @@ export function DataTable<T extends { _id: string }>({
       </TabsContent>
     </Tabs>
   );
-}
+};
