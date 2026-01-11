@@ -133,3 +133,30 @@ export const setStatus = mutation({
     return { status: "success" };
   },
 });
+
+export const setStatusMany = mutation({
+  args: {
+    ids: v.array(v.id("participants")),
+    status: v.union(
+      v.literal("PENDING"),
+      v.literal("ACCEPTED"),
+      v.literal("REJECTED")
+    ),
+  },
+  handler: async (ctx, { ids, status }) => {
+    for (const id of ids) {
+      await ctx.db.patch(id, { status });
+      const participant = await ctx.db.get("participants", id);
+
+      if (status === "ACCEPTED") {
+        Posthog.accepted("participant", participant);
+        await Email.send("participant", "ACCEPTANCE", participant);
+      } else if (status === "REJECTED") {
+        Posthog.rejected("participant", participant);
+        await Email.send("participant", "REJECTION", participant);
+      }
+    }
+
+    return { status: "success" };
+  },
+});
