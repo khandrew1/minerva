@@ -7,4 +7,4 @@ export default authkitMiddleware({
   },
 });
 
-export const config = { matcher: ["/dashboards/:page*"] };
+export const config = { matcher: ["/dashboards/:page*", "/forms/superadmin"] };
