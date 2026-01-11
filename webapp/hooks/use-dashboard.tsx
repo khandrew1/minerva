@@ -27,6 +27,12 @@ const DELETE_MUTATIONS = {
   superadmins: api.functions.superadmins.remove,
 } as const;
 
+const DELETE_MANY_MUTATIONS = {
+  participants: api.functions.participants.deleteMany,
+  judges: api.functions.judges.deleteMany,
+  superadmins: api.functions.superadmins.deleteMany,
+} as const;
+
 const UPDATE_MUTATIONS = {
   participants: api.functions.participants.update,
   judges: api.functions.judges.update,
@@ -46,6 +52,7 @@ export const useDashboard = () => {
   const data = useQuery(QUERIES[slug]);
 
   const onDelete = useMutation(DELETE_MUTATIONS[slug]);
+  const onDeleteMany = useMutation(DELETE_MANY_MUTATIONS[slug]);
   const onUpdate = useMutation(UPDATE_MUTATIONS[slug]);
   const setStatus = useMutation(SET_STATUS_MUTATIONS[slug]);
 
@@ -53,6 +60,7 @@ export const useDashboard = () => {
     dashboard: DASHBOARDS[slug],
     data: data ?? [],
     onDelete,
+    onDeleteMany,
     onUpdate,
     setStatus,
   } as const;

@@ -48,6 +48,7 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState } from "react";
+import { User } from "@/convex/types";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const DataTable = ({ dashboard }: any) => {
@@ -64,11 +65,12 @@ export const DataTable = ({ dashboard }: any) => {
     data,
     dashboard: { columns },
     onDelete,
+    onDeleteMany,
     onUpdate,
     setStatus,
   } = dashboard;
 
-  const table = useReactTable({
+  const table = useReactTable<User>({
     data,
     columns,
     state: {
@@ -168,7 +170,13 @@ export const DataTable = ({ dashboard }: any) => {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => {}}
+            onClick={() => {
+              const ids = table
+                .getSelectedRowModel()
+                .rows.map((row) => row.original._id);
+              onDeleteMany({ ids });
+              setRowSelection({});
+            }}
             disabled={table.getSelectedRowModel().rows.length === 0}
             className="hover:bg-red-500 hover:text-white"
           >
