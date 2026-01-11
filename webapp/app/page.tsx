@@ -1,5 +1,7 @@
+"use client";
+
 const Home = () => {
-  return <div>Home</div>;
+  return <div>Minerva</div>;
 };
 
 export default Home;
