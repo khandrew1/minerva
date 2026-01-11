@@ -77,6 +77,8 @@ export const schema = z.object({
   terms: z.literal(true, "You must accept the terms and conditions."),
 
   status: z.literal(STATUSES),
+
+  authId: z.string(),
 });
 
 export const fields = [

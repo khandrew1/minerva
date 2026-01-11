@@ -33,6 +33,7 @@ export const add = mutation({
       age: v.number(),
       grade: v.string(),
       team: v.string(),
+      authId: v.string(),
     }),
   },
   handler: async (ctx, { user }) => {
@@ -49,6 +50,7 @@ export const add = mutation({
       grade: user.grade,
       team: user.team,
       status: "PENDING",
+      authId: user.authId,
     });
 
     const created = await ctx.db.get("superadmins", id);

@@ -62,4 +62,5 @@ export type Superadmin = User & {
   age: Age;
   grade: Grade;
   team: Team;
+  authId: string;
 };

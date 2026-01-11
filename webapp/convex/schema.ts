@@ -45,5 +45,6 @@ export default defineSchema({
     grade: v.string(),
     team: v.string(),
     status: v.string(),
+    authId: v.string(),
   }),
 });

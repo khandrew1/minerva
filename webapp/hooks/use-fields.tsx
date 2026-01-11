@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
+import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import * as participant from "../components/forms/fields/participant";
 import * as judge from "../components/forms/fields/judge";
 import * as superadmin from "../components/forms/fields/superadmin";
@@ -24,6 +25,7 @@ const MUTATIONS = {
 export const useFields = () => {
   const { form } = useParams<{ form: slugs }>();
   const slug = form;
+  const { user } = useAuth();
 
   const add = useMutation(MUTATIONS[slug]);
 
@@ -87,6 +89,7 @@ export const useFields = () => {
             age: Number(value.age as string | number),
             grade: value.grade as string,
             team: value.team as string,
+            authId: user!.id,
           },
         });
 
