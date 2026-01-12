@@ -3,7 +3,7 @@ import posthog from "posthog-js";
 import { EmailPayload } from "./email";
 import { CreateEmailResponse } from "resend";
 
-type Role = "judge" | "participant" | "superadmin";
+type Role = "judge" | "participant" | "superadmin" | "volunteer";
 
 const getPayload = (role: Role, user: Partial<User>) => {
   return {

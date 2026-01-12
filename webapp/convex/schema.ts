@@ -47,4 +47,16 @@ export default defineSchema({
     status: v.string(),
     authId: v.string(),
   }),
+
+  volunteers: defineTable({
+    firstname: v.string(),
+    lastname: v.string(),
+    email: v.string(),
+    telephone: v.string(),
+    discord: v.string(),
+    gender: v.string(),
+    shirt: v.string(),
+    terms: v.boolean(),
+    status: v.string(),
+  }),
 });

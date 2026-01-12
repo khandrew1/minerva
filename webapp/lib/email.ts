@@ -3,7 +3,7 @@ import * as Posthog from "./posthog";
 import { Resend } from "resend";
 import Email from "@/components/email";
 
-type Role = "judge" | "participant" | "superadmin";
+type Role = "judge" | "participant" | "superadmin" | "volunteer";
 export type EmailType = "CONFIRMATION" | "ACCEPTANCE" | "REJECTION";
 
 const resend = new Resend(process.env.RESEND_API_KEY);

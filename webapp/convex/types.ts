@@ -64,3 +64,5 @@ export type Superadmin = User & {
   team: Team;
   authId: string;
 };
+
+export type Assistant = User & {};
