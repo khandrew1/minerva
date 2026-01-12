@@ -1,5 +1,5 @@
 import { defineSchema, defineTable } from "convex/server";
-import { v } from "convex/values";
+import { v, Validator } from "convex/values";
 import {
   ages as Ages,
   grades as Grades,
@@ -15,8 +15,12 @@ import { countries as Countries } from "../data/countries";
 import { schools as Schools } from "../data/schools";
 import { statuses as Statuses } from "../data/status";
 
-const union = <T extends readonly string[]>(values: T) =>
-  v.union(...values.map(v.literal));
+export const union = <const T extends readonly [string, ...string[]]>(
+  values: T
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+): Validator<any> => {
+  return v.union(...values.map((value) => v.literal(value)));
+};
 
 export const genders = union(Genders);
 export const shirts = union(Shirts);
@@ -35,11 +39,11 @@ export default defineSchema({
     lastname: v.string(),
     email: v.string(),
     telephone: v.string(),
-    gender: Genders,
-    shirt: Shirts,
+    gender: genders,
+    shirt: shirts,
     discord: v.string(),
     major: majors,
-    age: Ages,
+    age: ages,
     country: countries,
     school: schools,
     grade: grades,
@@ -52,12 +56,12 @@ export default defineSchema({
     lastname: v.string(),
     email: v.string(),
     telephone: v.string(),
-    gender: Genders,
-    shirt: Shirts,
-    affiliation: Affiliations,
+    gender: genders,
+    shirt: shirts,
+    affiliation: affiliations,
     title: v.string(),
     organization: v.string(),
-    status: Statuses,
+    status: statuses,
   }),
 
   superadmins: defineTable({
@@ -65,14 +69,14 @@ export default defineSchema({
     lastname: v.string(),
     email: v.string(),
     telephone: v.string(),
-    gender: Genders,
-    shirt: Shirts,
+    gender: genders,
+    shirt: shirts,
     discord: v.string(),
     major: majors,
-    age: Ages,
+    age: ages,
     grade: grades,
-    team: Teams,
-    status: Statuses,
+    team: teams,
+    status: statuses,
     authId: v.string(),
   }),
 
@@ -82,9 +86,9 @@ export default defineSchema({
     email: v.string(),
     telephone: v.string(),
     discord: v.string(),
-    gender: Genders,
-    shirt: Shirts,
+    gender: genders,
+    shirt: shirts,
     terms: v.boolean(),
-    status: Statuses,
+    status: statuses,
   }),
 });

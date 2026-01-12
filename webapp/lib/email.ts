@@ -1,7 +1,7 @@
 import { SuperUser } from "../types/users";
 import * as Posthog from "./posthog";
 import { Resend } from "resend";
-import Email from "@/components/email";
+import Email from "../components/email";
 
 type Role = "judge" | "participant" | "superadmin" | "volunteer";
 export type EmailType = "CONFIRMATION" | "ACCEPTANCE" | "REJECTION";

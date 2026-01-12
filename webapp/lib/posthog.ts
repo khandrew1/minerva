@@ -1,11 +1,18 @@
-import { SuperUser } from "../types/users";
 import posthog from "posthog-js";
 import { EmailPayload } from "./email";
 import { CreateEmailResponse } from "resend";
 
 type Role = "judge" | "participant" | "superadmin" | "volunteer";
 
-const getPayload = (role: Role, user: SuperUser) => {
+type PosthogUser = {
+  email: string;
+  firstname: string;
+  lastname: string;
+  gender: string;
+  shirt: string;
+};
+
+const getPayload = (role: Role, user: PosthogUser) => {
   return {
     role: role,
     email: user.email,
@@ -15,19 +22,19 @@ const getPayload = (role: Role, user: SuperUser) => {
   };
 };
 
-export const pending = (role: Role, user: SuperUser) => {
+export const pending = (role: Role, user: PosthogUser) => {
   posthog.capture("user_pending", getPayload(role, user));
 };
 
-export const accepted = (role: Role, user: SuperUser) => {
+export const accepted = (role: Role, user: PosthogUser) => {
   posthog.capture("user_accepted", getPayload(role, user));
 };
 
-export const rejected = (role: Role, user: SuperUser) => {
+export const rejected = (role: Role, user: PosthogUser) => {
   posthog.capture("user_rejected", getPayload(role, user));
 };
 
-export const deleted = (role: Role, user: SuperUser) => {
+export const deleted = (role: Role, user: PosthogUser) => {
   posthog.capture("user_deleted", getPayload(role, user));
 };
 

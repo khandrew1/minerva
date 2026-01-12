@@ -1,4 +1,4 @@
-import { EmailPayload } from "@/lib/email";
+import { EmailPayload } from "../../lib/email";
 import Acceptance from "../../../email/emails/acceptance";
 import Confirmation from "../../../email/emails/confirmation";
 import Rejection from "../../../email/emails/rejection";
