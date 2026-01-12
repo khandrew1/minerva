@@ -29,7 +29,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { resources, terms } from "../../../data/terms";
 import Link from "next/link";
 import { SquareArrowOutUpRight } from "lucide-react";
-import { STATUSES } from "@/data/status";
+import { statuses } from "@/data/status";
 
 export const metadata = {
   title: "Register",
@@ -81,7 +81,7 @@ export const schema = z.object({
 
   mlh: z.boolean(),
 
-  status: z.literal(STATUSES),
+  status: z.literal(statuses),
 });
 
 export const fields = [

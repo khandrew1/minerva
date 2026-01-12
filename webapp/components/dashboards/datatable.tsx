@@ -48,7 +48,7 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
-import { User } from "@/convex/types";
+import { User } from "@/types/users";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const DataTable = ({ dashboard }: any) => {

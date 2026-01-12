@@ -14,7 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { resources, terms } from "../../../data/terms";
 import Link from "next/link";
 import { SquareArrowOutUpRight } from "lucide-react";
-import { STATUSES } from "@/data/status";
+import { statuses } from "@/data/status";
 
 export const metadata = {
   title: "Judge Application",
@@ -61,7 +61,7 @@ export const schema = z.object({
 
   terms: z.literal(true, "You must accept the terms and conditions."),
 
-  status: z.literal(STATUSES),
+  status: z.literal(statuses),
 });
 
 export const fields = [

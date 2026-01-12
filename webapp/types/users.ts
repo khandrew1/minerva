@@ -9,8 +9,7 @@ import {
 } from "../data/information";
 import { countries } from "../data/countries";
 import { schools } from "../data/schools";
-
-export type ID = string;
+import { Id } from "../convex/_generated/dataModel";
 
 export type Shirt = (typeof shirts)[number];
 export type Gender = (typeof genders)[number];
@@ -23,7 +22,6 @@ export type Country = (typeof countries)[number];
 export type School = (typeof schools)[number];
 
 export interface User {
-  _id: ID;
   firstname: string;
   lastname: string;
   email: string;
@@ -32,15 +30,8 @@ export interface User {
   shirt: Shirt;
 }
 
-export type Admin = User & {
-  discord: string;
-  major: Major;
-  age: Age;
-  grade: Grade;
-  team: Team;
-};
-
 export type Participant = User & {
+  _id: Id<"participants">;
   discord: string;
   major: Major;
   age: Age;
@@ -51,12 +42,14 @@ export type Participant = User & {
 };
 
 export type Judge = User & {
+  _id: Id<"judges">;
   affiliation: Affiliation;
   title: string;
   organization: string;
 };
 
 export type Superadmin = User & {
+  _id: Id<"superadmins">;
   discord: string;
   major: Major;
   age: Age;
@@ -65,4 +58,8 @@ export type Superadmin = User & {
   authId: string;
 };
 
-export type Assistant = User & {};
+export type Volunteer = User & {
+  _id: Id<"volunteers">;
+};
+
+export type SuperUser = Participant | Judge | Superadmin | Volunteer;

@@ -1,7 +1,9 @@
 import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
+import { statuses } from "../../data/status";
 import * as Posthog from "../../lib/posthog";
 import * as Email from "../../lib/email";
+import { affiliations, genders, shirts } from "../schema";
 
 export const getbyid = query({
   args: { id: v.id("judges") },
@@ -26,9 +28,9 @@ export const add = mutation({
       lastname: v.string(),
       email: v.string(),
       telephone: v.string(),
-      gender: v.string(),
-      shirt: v.string(),
-      affiliation: v.string(),
+      gender: genders,
+      shirt: shirts,
+      affiliation: affiliations,
       title: v.string(),
       organization: v.string(),
     }),
@@ -48,7 +50,8 @@ export const add = mutation({
     });
 
     const created = await ctx.db.get("judges", id);
-    await Email.send("judge", "CONFIRMATION", user);
+    if (!created) throw new Error("Failed to create judge");
+    await Email.send("judge", "CONFIRMATION", created);
     Posthog.pending("judge", user);
 
     return { id, user: created };
@@ -63,9 +66,9 @@ export const update = mutation({
       lastname: v.string(),
       email: v.string(),
       telephone: v.string(),
-      gender: v.string(),
-      shirt: v.string(),
-      affiliation: v.string(),
+      gender: genders,
+      shirt: shirts,
+      affiliation: affiliations,
       title: v.string(),
       organization: v.string(),
     }),
@@ -99,15 +102,12 @@ export const deleteMany = mutation({
 export const setStatus = mutation({
   args: {
     id: v.id("judges"),
-    status: v.union(
-      v.literal("PENDING"),
-      v.literal("ACCEPTED"),
-      v.literal("REJECTED")
-    ),
+    status: v.union(...statuses.map((s) => v.literal(s))),
   },
   handler: async (ctx, { id, status }) => {
     await ctx.db.patch(id, { status });
     const judge = await ctx.db.get("judges", id);
+    if (!judge) throw new Error("Judge not found");
 
     if (status === "ACCEPTED") {
       Posthog.accepted("judge", judge);
@@ -124,16 +124,13 @@ export const setStatus = mutation({
 export const setStatusMany = mutation({
   args: {
     ids: v.array(v.id("judges")),
-    status: v.union(
-      v.literal("PENDING"),
-      v.literal("ACCEPTED"),
-      v.literal("REJECTED")
-    ),
+    status: v.union(...statuses.map((s) => v.literal(s))),
   },
   handler: async (ctx, { ids, status }) => {
     for (const id of ids) {
       await ctx.db.patch(id, { status });
       const judge = await ctx.db.get("judges", id);
+      if (!judge) throw new Error(`Judge ${id} not found`);
 
       if (status === "ACCEPTED") {
         Posthog.accepted("judge", judge);

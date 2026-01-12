@@ -1,4 +1,4 @@
-import { User } from "@/convex/types";
+import { SuperUser } from "../types/users";
 import * as Posthog from "./posthog";
 import { Resend } from "resend";
 import Email from "@/components/email";
@@ -29,11 +29,7 @@ export type EmailPayload = {
   type: EmailType;
 };
 
-export const send = async (
-  role: Role,
-  type: EmailType,
-  user: Partial<User>
-) => {
+export const send = async (role: Role, type: EmailType, user: SuperUser) => {
   const name = `${user.firstname} ${user.lastname}`;
 
   const payload = {

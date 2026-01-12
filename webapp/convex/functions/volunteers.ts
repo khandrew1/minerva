@@ -2,6 +2,7 @@ import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
 import * as Posthog from "../../lib/posthog";
 import * as Email from "../../lib/email";
+import { genders, shirts } from "../schema";
 
 export const getbyid = query({
   args: { id: v.id("volunteers") },
@@ -27,8 +28,8 @@ export const add = mutation({
       email: v.string(),
       telephone: v.string(),
       discord: v.string(),
-      gender: v.string(),
-      shirt: v.string(),
+      gender: genders,
+      shirt: shirts,
       terms: v.boolean(),
     }),
   },
@@ -46,6 +47,7 @@ export const add = mutation({
     });
 
     const created = await ctx.db.get("volunteers", id);
+    if (!created) throw new Error("Failed to create volunteer");
     Posthog.pending("volunteer", user);
 
     await Email.send("volunteer", "CONFIRMATION", created);
@@ -63,8 +65,8 @@ export const update = mutation({
       email: v.string(),
       telephone: v.string(),
       discord: v.string(),
-      gender: v.string(),
-      shirt: v.string(),
+      gender: genders,
+      shirt: shirts,
       terms: v.boolean(),
     }),
   },
@@ -106,6 +108,7 @@ export const setStatus = mutation({
   handler: async (ctx, { id, status }) => {
     await ctx.db.patch(id, { status });
     const volunteer = await ctx.db.get("volunteers", id);
+    if (!volunteer) throw new Error("Volunteer not found");
 
     if (status === "ACCEPTED") {
       Posthog.accepted("volunteer", volunteer);
@@ -132,6 +135,7 @@ export const setStatusMany = mutation({
     for (const id of ids) {
       await ctx.db.patch(id, { status });
       const volunteer = await ctx.db.get("volunteers", id);
+      if (!volunteer) throw new Error(`Volunteer ${id} not found`);
 
       if (status === "ACCEPTED") {
         Posthog.accepted("volunteer", volunteer);

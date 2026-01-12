@@ -2,6 +2,7 @@ import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
 import * as Posthog from "../../lib/posthog";
 import * as Email from "../../lib/email";
+import { genders, grades, majors, shirts, teams, ages } from "../schema";
 
 export const getbyid = query({
   args: { id: v.id("superadmins") },
@@ -26,13 +27,13 @@ export const add = mutation({
       lastname: v.string(),
       email: v.string(),
       telephone: v.string(),
-      gender: v.string(),
-      shirt: v.string(),
+      gender: genders,
+      shirt: shirts,
       discord: v.string(),
-      major: v.string(),
-      age: v.number(),
-      grade: v.string(),
-      team: v.string(),
+      major: majors,
+      age: ages,
+      grade: grades,
+      team: teams,
       authId: v.string(),
     }),
   },
@@ -54,6 +55,7 @@ export const add = mutation({
     });
 
     const created = await ctx.db.get("superadmins", id);
+    if (!created) throw new Error("Failed to create superadmin");
     Posthog.pending("superadmin", user);
 
     await Email.send("superadmin", "CONFIRMATION", created);
@@ -70,13 +72,13 @@ export const update = mutation({
       lastname: v.string(),
       email: v.string(),
       telephone: v.string(),
-      gender: v.string(),
-      shirt: v.string(),
+      gender: genders,
+      shirt: shirts,
       discord: v.string(),
-      major: v.string(),
-      age: v.number(),
-      grade: v.string(),
-      team: v.string(),
+      major: majors,
+      age: ages,
+      grade: grades,
+      team: teams,
     }),
   },
   handler: async (ctx, { id, updates }) => {
@@ -117,6 +119,7 @@ export const setStatus = mutation({
   handler: async (ctx, { id, status }) => {
     await ctx.db.patch(id, { status });
     const superadmin = await ctx.db.get("superadmins", id);
+    if (!superadmin) throw new Error("Superadmin not found");
 
     if (status === "ACCEPTED") {
       Posthog.accepted("superadmin", superadmin);
@@ -143,6 +146,7 @@ export const setStatusMany = mutation({
     for (const id of ids) {
       await ctx.db.patch(id, { status });
       const superadmin = await ctx.db.get("superadmins", id);
+      if (!superadmin) throw new Error(`Superadmin ${id} not found`);
 
       if (status === "ACCEPTED") {
         Posthog.accepted("superadmin", superadmin);

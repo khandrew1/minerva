@@ -11,7 +11,7 @@
 import type * as functions_judges from "../functions/judges.js";
 import type * as functions_participants from "../functions/participants.js";
 import type * as functions_superadmins from "../functions/superadmins.js";
-import type * as types from "../types.js";
+import type * as functions_volunteers from "../functions/volunteers.js";
 
 import type {
   ApiFromModules,
@@ -23,7 +23,7 @@ declare const fullApi: ApiFromModules<{
   "functions/judges": typeof functions_judges;
   "functions/participants": typeof functions_participants;
   "functions/superadmins": typeof functions_superadmins;
-  types: typeof types;
+  "functions/volunteers": typeof functions_volunteers;
 }>;
 
 /**
