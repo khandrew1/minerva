@@ -12,7 +12,7 @@ import {
   Tailwind,
   Link,
 } from "@react-email/components";
-import config from "../../tenants/designverse.json";
+import config from "../../tenants/designverse/designverse.json";
 
 interface TemplateProps {
   children: React.ReactNode;
@@ -27,8 +27,8 @@ const Template = ({ children, name, preview }: TemplateProps) => {
       <Preview>{preview}</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white px-2 font-sans">
-          <Container className="mx-auto my-[40px] max-w-[465px] rounded border border-solid border-[#eaeaea] p-[20px]">
-            <Section className="mt-[32px]">
+          <Container className="mx-auto my-10 max-w-[465px] rounded border border-solid border-[#eaeaea] p-[20px]">
+            <Section className="mt-8">
               <Img
                 src={config.email.logo}
                 width="100"
@@ -37,10 +37,10 @@ const Template = ({ children, name, preview }: TemplateProps) => {
                 className="mx-auto my-0"
               />
             </Section>
-            <Heading className="mx-0 my-[20px] p-0 text-center text-xl font-normal text-black">
+            <Heading className="mx-0 my-5 p-0 text-center text-xl font-normal text-black">
               Thank you for applying!
             </Heading>
-            <Text className="leading-[24px] text-black">
+            <Text className="leading-6 text-black">
               Hello <strong>{name}</strong>,
             </Text>
             {children}
