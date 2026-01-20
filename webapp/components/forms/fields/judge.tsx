@@ -25,6 +25,7 @@ export const metadata = {
 
 export const schema = z.object({
   _id: z.optional(z.number()),
+
   firstname: z
     .string()
     .min(2, "First name must be at least 2 characters.")
@@ -302,7 +303,7 @@ export const fields = [
           <div className="flex items-start gap-3">
             <Checkbox
               name={field.name}
-              value={field.state.value}
+              checked={field.state.value}
               onCheckedChange={field.handleChange}
               id="terms"
             />
@@ -332,4 +333,5 @@ export const defaultValues = {
   gender: "",
   shirt: "",
   terms: false,
+  status: "PENDING",
 };

@@ -40,6 +40,7 @@ export const metadata = {
 
 export const schema = z.object({
   _id: z.optional(z.number()),
+
   firstname: z
     .string()
     .min(2, "First name must be at least 2 characters.")
@@ -242,7 +243,7 @@ export const fields = [
             <SelectTrigger
               id="form-tanstack-select-language"
               aria-invalid={isInvalid}
-              className="min-w-[120px]"
+              className="min-w-30"
             >
               <SelectValue placeholder="Select" />
             </SelectTrigger>
@@ -434,7 +435,7 @@ export const fields = [
           <div className="flex items-start gap-3">
             <Checkbox
               name={field.name}
-              value={field.state.value}
+              checked={field.state.value}
               onCheckedChange={field.handleChange}
               id="terms"
             />
@@ -462,12 +463,12 @@ export const fields = [
           <div className="flex items-start gap-3">
             <Checkbox
               name={field.name}
-              value={field.state.value}
+              checked={field.state.value}
               onCheckedChange={field.handleChange}
-              id="terms"
+              id="mlh"
             />
             <div className="grid gap-2">
-              <Label htmlFor="terms">Subscribe to MLH</Label>
+              <Label htmlFor="mlh">Subscribe to MLH</Label>
               <p className="text-muted-foreground text-sm">
                 I authorize MLH to send me occasional emails about relevant
                 events, career opportunities, and community announcements.
@@ -496,4 +497,5 @@ export const defaultValues = {
   shirt: "",
   terms: false,
   mlh: false,
+  status: "PENDING",
 };

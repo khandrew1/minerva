@@ -1,3 +1,4 @@
+"use client";
 import { EmailPayload } from "../../lib/email";
 import Acceptance from "../../../email/emails/acceptance";
 import Confirmation from "../../../email/emails/confirmation";
