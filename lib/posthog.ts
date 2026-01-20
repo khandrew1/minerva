@@ -1,5 +1,5 @@
+import { EmailPayload } from "@/app/api/email/route";
 import posthog from "posthog-js";
-import { EmailPayload } from "./email";
 import { CreateEmailResponse } from "resend";
 
 type Role = "judge" | "participant" | "superadmin" | "volunteer";
@@ -40,7 +40,7 @@ export const deleted = (role: Role, user: PosthogUser) => {
 
 export const email = (
   email: string,
-  payload: EmailPayload & CreateEmailResponse
+  payload: EmailPayload & CreateEmailResponse,
 ) => {
   posthog.capture("email", {
     role: payload.position,
