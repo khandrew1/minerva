@@ -1,8 +1,8 @@
 "use client";
-import { EmailPayload } from "../../lib/email";
-import Acceptance from "../../../email/emails/acceptance";
-import Confirmation from "../../../email/emails/confirmation";
-import Rejection from "../../../email/emails/rejection";
+import { EmailPayload } from "@/lib/email";
+import Acceptance from "../../emails/acceptance";
+import Confirmation from "../../emails/confirmation";
+import Rejection from "../../emails/rejection";
 
 const Email = ({ type, name, position, preview }: EmailPayload) => {
   if (type === "CONFIRMATION")

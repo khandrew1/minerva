@@ -1,7 +1,5 @@
 import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
-import * as Posthog from "../../lib/posthog";
-import * as Email from "../../lib/email";
 import {
   countries,
   genders,
@@ -66,9 +64,6 @@ export const add = mutation({
 
     const created = await ctx.db.get("participants", id);
     if (!created) throw new Error("Failed to create participant");
-    Posthog.pending("participant", user);
-
-    await Email.send("participant", "CONFIRMATION", created);
 
     return { id, user: created };
   },
@@ -133,14 +128,6 @@ export const setStatus = mutation({
     const participant = await ctx.db.get("participants", id);
     if (!participant) throw new Error("Participant not found");
 
-    if (status === "ACCEPTED") {
-      Posthog.accepted("participant", participant);
-      await Email.send("participant", "ACCEPTANCE", participant);
-    } else if (status === "REJECTED") {
-      Posthog.rejected("participant", participant);
-      await Email.send("participant", "REJECTION", participant);
-    }
-
     return { status: "success" };
   },
 });
@@ -159,14 +146,6 @@ export const setStatusMany = mutation({
       await ctx.db.patch(id, { status });
       const participant = await ctx.db.get("participants", id);
       if (!participant) throw new Error(`Participant ${id} not found`);
-
-      if (status === "ACCEPTED") {
-        Posthog.accepted("participant", participant);
-        await Email.send("participant", "ACCEPTANCE", participant);
-      } else if (status === "REJECTED") {
-        Posthog.rejected("participant", participant);
-        await Email.send("participant", "REJECTION", participant);
-      }
     }
 
     return { status: "success" };

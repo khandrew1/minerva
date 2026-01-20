@@ -1,7 +1,5 @@
 import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
-import * as Posthog from "../../lib/posthog";
-import * as Email from "../../lib/email";
 import { genders, shirts } from "../schema";
 
 export const getbyid = query({
@@ -48,9 +46,6 @@ export const add = mutation({
 
     const created = await ctx.db.get("volunteers", id);
     if (!created) throw new Error("Failed to create volunteer");
-    Posthog.pending("volunteer", user);
-
-    await Email.send("volunteer", "CONFIRMATION", created);
 
     return { id, user: created };
   },
@@ -110,14 +105,6 @@ export const setStatus = mutation({
     const volunteer = await ctx.db.get("volunteers", id);
     if (!volunteer) throw new Error("Volunteer not found");
 
-    if (status === "ACCEPTED") {
-      Posthog.accepted("volunteer", volunteer);
-      await Email.send("volunteer", "ACCEPTANCE", volunteer);
-    } else if (status === "REJECTED") {
-      Posthog.rejected("volunteer", volunteer);
-      await Email.send("volunteer", "REJECTION", volunteer);
-    }
-
     return { status: "success" };
   },
 });
@@ -136,14 +123,6 @@ export const setStatusMany = mutation({
       await ctx.db.patch(id, { status });
       const volunteer = await ctx.db.get("volunteers", id);
       if (!volunteer) throw new Error(`Volunteer ${id} not found`);
-
-      if (status === "ACCEPTED") {
-        Posthog.accepted("volunteer", volunteer);
-        await Email.send("volunteer", "ACCEPTANCE", volunteer);
-      } else if (status === "REJECTED") {
-        Posthog.rejected("volunteer", volunteer);
-        await Email.send("volunteer", "REJECTION", volunteer);
-      }
     }
 
     return { status: "success" };

@@ -7,6 +7,8 @@ import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import * as participant from "../components/forms/fields/participant";
 import * as judge from "../components/forms/fields/judge";
 import * as superadmin from "../components/forms/fields/superadmin";
+import * as Posthog from "../lib/posthog";
+import * as Email from "../lib/email";
 
 type slugs = "participant" | "judge" | "superadmin";
 
@@ -54,6 +56,11 @@ export const useFields = () => {
           },
         });
 
+        if (result.user) {
+          Posthog.pending("participant", result.user);
+          await Email.send("participant", "CONFIRMATION", result.user);
+        }
+
         return result;
       }
 
@@ -71,6 +78,11 @@ export const useFields = () => {
             organization: value.organization as string,
           },
         });
+
+        if (result.user) {
+          Posthog.pending("judge", result.user);
+          await Email.send("judge", "CONFIRMATION", result.user);
+        }
 
         return result;
       }
@@ -92,6 +104,11 @@ export const useFields = () => {
             authId: user!.id,
           },
         });
+
+        if (result.user) {
+          Posthog.pending("superadmin", result.user);
+          await Email.send("superadmin", "CONFIRMATION", result.user);
+        }
 
         return result;
       }

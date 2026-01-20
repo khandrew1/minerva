@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "format": "npx prettier --write .",
-    "check": "npx prettier --check ."
+    "check": "npx prettier --check .",
+    "email": "email dev"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

@@ -1,7 +1,5 @@
 import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
-import * as Posthog from "../../lib/posthog";
-import * as Email from "../../lib/email";
 import { genders, grades, majors, shirts, teams, ages } from "../schema";
 
 export const getbyid = query({
@@ -56,9 +54,6 @@ export const add = mutation({
 
     const created = await ctx.db.get("superadmins", id);
     if (!created) throw new Error("Failed to create superadmin");
-    Posthog.pending("superadmin", user);
-
-    await Email.send("superadmin", "CONFIRMATION", created);
 
     return { id, user: created };
   },
@@ -121,14 +116,6 @@ export const setStatus = mutation({
     const superadmin = await ctx.db.get("superadmins", id);
     if (!superadmin) throw new Error("Superadmin not found");
 
-    if (status === "ACCEPTED") {
-      Posthog.accepted("superadmin", superadmin);
-      await Email.send("superadmin", "ACCEPTANCE", superadmin);
-    } else if (status === "REJECTED") {
-      Posthog.rejected("superadmin", superadmin);
-      await Email.send("superadmin", "REJECTION", superadmin);
-    }
-
     return { status: "success" };
   },
 });
@@ -147,14 +134,6 @@ export const setStatusMany = mutation({
       await ctx.db.patch(id, { status });
       const superadmin = await ctx.db.get("superadmins", id);
       if (!superadmin) throw new Error(`Superadmin ${id} not found`);
-
-      if (status === "ACCEPTED") {
-        Posthog.accepted("superadmin", superadmin);
-        await Email.send("superadmin", "ACCEPTANCE", superadmin);
-      } else if (status === "REJECTED") {
-        Posthog.rejected("superadmin", superadmin);
-        await Email.send("superadmin", "REJECTION", superadmin);
-      }
     }
 
     return { status: "success" };
