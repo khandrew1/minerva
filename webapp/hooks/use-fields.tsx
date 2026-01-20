@@ -8,7 +8,7 @@ import * as participant from "../components/forms/fields/participant";
 import * as judge from "../components/forms/fields/judge";
 import * as superadmin from "../components/forms/fields/superadmin";
 import * as Posthog from "../lib/posthog";
-import * as Email from "../lib/email";
+import { useSendEmail } from "./use-send-email";
 
 type slugs = "participant" | "judge" | "superadmin";
 
@@ -30,6 +30,7 @@ export const useFields = () => {
   const { user } = useAuth();
 
   const add = useMutation(MUTATIONS[slug]);
+  const sendEmail = useSendEmail();
 
   const onSubmit = async (value: Record<string, unknown>) => {
     const email = value.email as string;
@@ -58,7 +59,11 @@ export const useFields = () => {
 
         if (result.user) {
           Posthog.pending("participant", result.user);
-          await Email.send("participant", "CONFIRMATION", result.user);
+          await sendEmail.mutateAsync({
+            role: "participant",
+            type: "CONFIRMATION",
+            user: result.user,
+          });
         }
 
         return result;
@@ -81,7 +86,11 @@ export const useFields = () => {
 
         if (result.user) {
           Posthog.pending("judge", result.user);
-          await Email.send("judge", "CONFIRMATION", result.user);
+          await sendEmail.mutateAsync({
+            role: "judge",
+            type: "CONFIRMATION",
+            user: result.user,
+          });
         }
 
         return result;
@@ -107,7 +116,11 @@ export const useFields = () => {
 
         if (result.user) {
           Posthog.pending("superadmin", result.user);
-          await Email.send("superadmin", "CONFIRMATION", result.user);
+          await sendEmail.mutateAsync({
+            role: "superadmin",
+            type: "CONFIRMATION",
+            user: result.user,
+          });
         }
 
         return result;

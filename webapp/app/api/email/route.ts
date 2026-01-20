@@ -39,14 +39,13 @@ export const POST = async (req: Request) => {
     preview: getPreview(type),
   };
 
-  const html = await render(Email(payload));
-
   try {
     const { data, error } = await resend.emails.send({
       from: "DesignVerse <info@designverseucr.org>",
-      to: [user.email!],
+      to: ["delivered@resend.dev"],
+      //   to: [user.email!],
       subject: getSubject(type),
-      html,
+      react: Email(payload),
     });
 
     if (error) {
