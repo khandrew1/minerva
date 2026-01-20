@@ -72,7 +72,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>First Name</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            First Name<span className="text-red-500">*</span>
+          </FieldLabel>
           <Input
             id={field.name}
             name={field.name}
@@ -94,7 +96,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Last Name</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            Last Name<span className="text-red-500">*</span>
+          </FieldLabel>
           <Input
             id={field.name}
             name={field.name}
@@ -116,7 +120,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Email Address</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            Email Address<span className="text-red-500">*</span>
+          </FieldLabel>
           <Input
             id={field.name}
             name={field.name}
@@ -138,7 +144,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Phone Number</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            Phone Number<span className="text-red-500">*</span>
+          </FieldLabel>
           <Input
             id={field.name}
             name={field.name}
@@ -160,7 +168,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Affiliation</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            Affiliation<span className="text-red-500">*</span>
+          </FieldLabel>
 
           <RadioGroup
             name={field.name}
@@ -186,7 +196,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Title</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            Title<span className="text-red-500">*</span>
+          </FieldLabel>
           <Input
             id={field.name}
             name={field.name}
@@ -208,7 +220,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Organization</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            Organization<span className="text-red-500">*</span>
+          </FieldLabel>
           <Input
             id={field.name}
             name={field.name}
@@ -230,7 +244,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Gender</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            Gender<span className="text-red-500">*</span>
+          </FieldLabel>
 
           <RadioGroup
             name={field.name}
@@ -256,7 +272,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Shirt Size</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            Shirt Size<span className="text-red-500">*</span>
+          </FieldLabel>
 
           <RadioGroup
             name={field.name}
@@ -282,7 +300,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Terms and Conditions</FieldLabel>
+          <FieldLabel htmlFor={field.name}>
+            Terms and Conditions<span className="text-red-500">*</span>
+          </FieldLabel>
           <FieldContent className="text-sm">
             <ul className="list-disc mx-3">
               {terms.map((term) => (
