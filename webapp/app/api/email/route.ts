@@ -42,8 +42,7 @@ export const POST = async (req: Request) => {
   try {
     const { data, error } = await resend.emails.send({
       from: "DesignVerse <info@designverseucr.org>",
-      to: ["delivered@resend.dev"],
-      //   to: [user.email!],
+      to: [user.email!],
       subject: getSubject(type),
       react: Email(payload),
     });

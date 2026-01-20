@@ -21,11 +21,6 @@ export const useSendEmail = () => {
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || "Failed to send email");
-      }
-
       return response.json();
     },
   });
