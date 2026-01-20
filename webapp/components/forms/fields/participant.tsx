@@ -211,7 +211,7 @@ export const fields = [
             <SelectTrigger
               id="form-tanstack-select-language"
               aria-invalid={isInvalid}
-              className="min-w-[120px]"
+              className="min-w-30"
             >
               <SelectValue placeholder="Select" />
             </SelectTrigger>
@@ -275,7 +275,7 @@ export const fields = [
             <SelectTrigger
               id="form-tanstack-select-language"
               aria-invalid={isInvalid}
-              className="min-w-[120px]"
+              className="min-w-30"
             >
               <SelectValue placeholder="Select" />
             </SelectTrigger>
@@ -307,7 +307,7 @@ export const fields = [
             <SelectTrigger
               id="form-tanstack-select-language"
               aria-invalid={isInvalid}
-              className="min-w-[120px]"
+              className="min-w-30"
             >
               <SelectValue placeholder="Select" />
             </SelectTrigger>
@@ -339,7 +339,7 @@ export const fields = [
             <SelectTrigger
               id="form-tanstack-select-language"
               aria-invalid={isInvalid}
-              className="min-w-[120px]"
+              className="min-w-30"
             >
               <SelectValue placeholder="Select" />
             </SelectTrigger>
