@@ -12,7 +12,7 @@ import {
   Tailwind,
   Link,
 } from "@react-email/components";
-import config from "@/tenants/designverse/designverse.json";
+import config from "../tenants/designverse/designverse.json";
 
 interface TemplateProps {
   children: React.ReactNode;
@@ -27,7 +27,7 @@ const Template = ({ children, name, preview }: TemplateProps) => {
       <Preview>{preview}</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white px-2 font-sans">
-          <Container className="mx-auto my-10 max-w-[465px] rounded border border-solid border-[#eaeaea] p-[20px]">
+          <Container className="mx-auto my-10 max-w-116.25 rounded border border-solid border-[#eaeaea] p-[20px]">
             <Section className="mt-8">
               <Img
                 src={config.email.logo}
@@ -47,7 +47,7 @@ const Template = ({ children, name, preview }: TemplateProps) => {
             <Text>
               - {config.name} Team {config.heart}
             </Text>
-            <Hr className="mx-0 my-[26px] w-full border border-solid border-[#eaeaea]" />
+            <Hr className="mx-0 my-6.5 w-full border border-solid border-[#eaeaea]" />
             <Text>
               Visit{" "}
               <Link href={config.domain} className="text-blue-600">
@@ -63,7 +63,7 @@ const Template = ({ children, name, preview }: TemplateProps) => {
               </Link>{" "}
               for up to date information and announcements.
             </Text>
-            <Text className="text-xs leading-[24px] text-[#666666]">
+            <Text className="text-xs leading-6 text-[#666666]">
               This invitation was intended for{" "}
               <span className="text-black">{name}</span>. If you were not
               expecting this email, you can ignore this email. If you are

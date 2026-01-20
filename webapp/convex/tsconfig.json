@@ -20,6 +20,6 @@
     "isolatedModules": true,
     "noEmit": true
   },
-  "include": ["./**/*", "../lib/posthog.ts", "../lib/email.ts"],
+  "include": ["./**/*", "../lib/posthog.ts"],
   "exclude": ["./_generated"]
 }

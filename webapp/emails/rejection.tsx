@@ -1,6 +1,6 @@
 import Template from "./template";
 import { Text } from "@react-email/components";
-import config from "@/tenants/designverse/designverse.json";
+import config from "../tenants/designverse/designverse.json";
 
 interface RejectionProps {
   name: string;
