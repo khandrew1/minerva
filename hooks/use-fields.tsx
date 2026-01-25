@@ -7,6 +7,7 @@ import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import * as participant from "@/components/forms/fields/participant";
 import * as judge from "@/components/forms/fields/judge";
 import * as superadmin from "@/components/forms/fields/superadmin";
+import * as volunteer from "@/components/forms/fields/volunteer";
 import * as Posthog from "@/lib/posthog";
 import { useSendEmail } from "./use-send-email";
 import ParticiantHeader from "@/tenants/designverse/descriptions/participants.mdx";
@@ -14,18 +15,20 @@ import JudgeHeader from "@/tenants/designverse/descriptions/judges.mdx";
 import SuperadminHeader from "@/tenants/designverse/descriptions/superadmins.mdx";
 import VolunteerHeader from "@/tenants/designverse/descriptions/volunteers.mdx";
 
-type slugs = "participant" | "judge" | "superadmin";
+type slugs = "participant" | "judge" | "superadmin" | "volunteer";
 
 const FIELDS = {
   participant,
   judge,
   superadmin,
+  volunteer,
 } as const;
 
 const MUTATIONS = {
   participant: api.functions.participants.add,
   judge: api.functions.judges.add,
   superadmin: api.functions.superadmins.add,
+  volunteer: api.functions.volunteers.add,
 } as const;
 
 const HEADERS = {
@@ -49,6 +52,32 @@ export const useFields = () => {
     const lastname = value.lastname as string;
 
     switch (slug) {
+      case "volunteer": {
+        const result = await add({
+          user: {
+            firstname: firstname,
+            lastname: lastname,
+            email: email,
+            telephone: value.telephone as string,
+            gender: value.gender as string,
+            shirt: value.shirt as string,
+            discord: value.discord as string,
+            terms: Boolean(value.terms),
+          },
+        });
+
+        if (result.user) {
+          Posthog.pending("volunteer", result.user);
+          await sendEmail.mutateAsync({
+            role: "volunteer",
+            type: "CONFIRMATION",
+            user: result.user,
+          });
+        }
+
+        return result;
+      }
+
       case "participant": {
         const result = await add({
           user: {
