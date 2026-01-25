@@ -9,7 +9,7 @@ const Form = () => {
   return (
     <div className="flex justify-center flex-col items-center gap-4">
       <Image src={favicon} alt="logo" height={100} />
-      <Card className="w-full sm:max-w-md">
+      <Card className="w-full sm:max-w-md border-none">
         <Header />
         <Fields />
         <Footer />

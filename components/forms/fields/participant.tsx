@@ -32,9 +32,6 @@ import { SquareArrowOutUpRight } from "lucide-react";
 import { statuses } from "@/data/status";
 
 export const metadata = {
-  title: "Register",
-  description:
-    "Welcome to Rosehack 2026! Rosehack 2026 is a UC Riverside's minority focused, 24-hour hackathon, and one of the few women-centric hackathons in California. RoseHack is hosted yearly by Women in Computing (WINC), a student organization on campus centered around supporting, celebrating, and advocating for women and other underrepresented groups in all aspects of the computing field. The event will take place on January 24, 2026. Participants are not required to stay the full duration of the event, but are encouraged to checkout the various events, workshops, and opportunities that are available. We will not be providing travel reimbursement at this time.",
   id: "register-form",
 };
 
@@ -92,7 +89,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             First Name<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
@@ -116,7 +113,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Last Name<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
@@ -140,7 +137,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Email Address<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
@@ -164,7 +161,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Phone Number<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
@@ -188,7 +185,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Discord Username<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
@@ -212,7 +209,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Major<span className="text-red-500">*</span>
           </FieldLabel>
           <Select
@@ -246,7 +243,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Age<span className="text-red-500">*</span>
           </FieldLabel>
           <Select
@@ -280,7 +277,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Country<span className="text-red-500">*</span>
           </FieldLabel>
           <Select
@@ -314,7 +311,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             School<span className="text-red-500">*</span>
           </FieldLabel>
           <Select
@@ -348,7 +345,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Grade<span className="text-red-500">*</span>
           </FieldLabel>
           <Select
@@ -382,7 +379,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Gender<span className="text-red-500">*</span>
           </FieldLabel>
 
@@ -410,7 +407,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Shirt Size<span className="text-red-500">*</span>
           </FieldLabel>
 
@@ -438,7 +435,7 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
             Terms and Conditions<span className="text-red-500">*</span>
           </FieldLabel>
           <FieldContent className="text-sm">
@@ -484,7 +481,9 @@ export const fields = [
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
         <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name}>Major League Hacking</FieldLabel>
+          <FieldLabel htmlFor={field.name} className="text-primary">
+            Major League Hacking
+          </FieldLabel>
 
           <div className="flex items-start gap-3">
             <Checkbox

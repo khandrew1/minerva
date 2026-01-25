@@ -1,18 +1,15 @@
 "use client";
-import { CardDescription, CardHeader, CardTitle } from "../ui/card";
+import { CardHeader } from "../ui/card";
 import { useFields } from "../../hooks/use-fields";
 
 const Header = () => {
   const {
-    form: {
-      metadata: { title, description },
-    },
+    metadata: { Header },
   } = useFields();
 
   return (
     <CardHeader>
-      <CardTitle className="text-center">{title}</CardTitle>
-      <CardDescription>{description}</CardDescription>
+      <Header />
     </CardHeader>
   );
 };

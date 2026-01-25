@@ -9,6 +9,10 @@ import * as judge from "../components/forms/fields/judge";
 import * as superadmin from "../components/forms/fields/superadmin";
 import * as Posthog from "../lib/posthog";
 import { useSendEmail } from "./use-send-email";
+import ParticiantHeader from "@/tenants/designverse/descriptions/participants.mdx";
+import JudgeHeader from "@/tenants/designverse/descriptions/judges.mdx";
+import SuperadminHeader from "@/tenants/designverse/descriptions/superadmins.mdx";
+import VolunteerHeader from "@/tenants/designverse/descriptions/volunteers.mdx";
 
 type slugs = "participant" | "judge" | "superadmin";
 
@@ -16,13 +20,20 @@ const FIELDS = {
   participant,
   judge,
   superadmin,
-};
+} as const;
 
 const MUTATIONS = {
   participant: api.functions.participants.add,
   judge: api.functions.judges.add,
   superadmin: api.functions.superadmins.add,
 } as const;
+
+const HEADERS = {
+  participant: ParticiantHeader,
+  judge: JudgeHeader,
+  superadmin: SuperadminHeader,
+  volunteer: VolunteerHeader,
+};
 
 export const useFields = () => {
   const { form } = useParams<{ form: slugs }>();
@@ -132,6 +143,7 @@ export const useFields = () => {
   };
 
   return {
+    metadata: { Header: HEADERS[slug] },
     form: FIELDS[slug],
     onSubmit,
   } as const;

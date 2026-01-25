@@ -118,6 +118,7 @@
 .designverse {
   --primary: #654831;
   --card: #f0d9c1;
+  --input: #fff;
 }
 
 @layer base {
