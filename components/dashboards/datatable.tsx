@@ -22,7 +22,6 @@ import {
   type SortingState,
   type VisibilityState,
 } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -48,7 +47,7 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
-import { User } from "@/types/users";
+import { SuperUser } from "@/types/users";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const DataTable = ({ dashboard }: any) => {
@@ -71,7 +70,7 @@ export const DataTable = ({ dashboard }: any) => {
     setStatusMany,
   } = dashboard;
 
-  const table = useReactTable<User>({
+  const table = useReactTable<SuperUser>({
     data,
     columns,
     state: {
@@ -186,7 +185,7 @@ export const DataTable = ({ dashboard }: any) => {
                 .filter(
                   (column) =>
                     typeof column.accessorFn !== "undefined" &&
-                    column.getCanHide()
+                    column.getCanHide(),
                 )
                 .map((column) => {
                   return (
@@ -239,7 +238,7 @@ export const DataTable = ({ dashboard }: any) => {
                           ? null
                           : flexRender(
                               header.column.columnDef.header,
-                              header.getContext()
+                              header.getContext(),
                             )}
                       </TableHead>
                     );
@@ -259,7 +258,7 @@ export const DataTable = ({ dashboard }: any) => {
                       <TableCell key={cell.id}>
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
