@@ -3,8 +3,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactNode } from "react";
 import { AuthKitProvider } from "@workos-inc/authkit-nextjs/components";
-import { ConvexClientProvider } from "./convex-provider";
-import { ThemeProvider } from "./theme-provider";
+import { ConvexClientProvider } from "@/lib/convex-provider";
+import { ThemeProvider } from "@/lib/theme-provider";
 
 const client = new QueryClient();
 

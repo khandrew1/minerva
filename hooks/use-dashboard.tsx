@@ -3,10 +3,10 @@
 import { useParams } from "next/navigation";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import * as participants from "../components/dashboards/dashboards/participants";
-import * as judges from "../components/dashboards/dashboards/judges";
-import * as superadmins from "../components/dashboards/dashboards/superadmins";
-import * as volunteers from "../components/dashboards/dashboards/volunteers";
+import * as participants from "@/components/dashboards/dashboards/participants";
+import * as judges from "@/components/dashboards/dashboards/judges";
+import * as superadmins from "@/components/dashboards/dashboards/superadmins";
+import * as volunteers from "@/components/dashboards/dashboards/volunteers";
 
 type slugs = "participants" | "judges" | "superadmins" | "volunteers";
 

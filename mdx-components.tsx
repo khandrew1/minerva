@@ -1,5 +1,5 @@
 import type { MDXComponents } from "mdx/types";
-import { CardDescription, CardTitle } from "./components/ui/card";
+import { CardDescription, CardTitle } from "@/components/ui/card";
 
 const components = {
   h1: ({ children }) => (

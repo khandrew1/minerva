@@ -12,7 +12,7 @@ import {
   Tailwind,
   Link,
 } from "@react-email/components";
-import config from "../tenants/designverse/designverse.json";
+import config from "@/tenants/designverse/designverse.json";
 
 interface TemplateProps {
   children: React.ReactNode;

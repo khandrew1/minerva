@@ -14,11 +14,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import * as z from "zod";
-import { genders, shirts } from "../../../data/information";
+import { genders, shirts } from "@/data/information";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { resources, terms } from "../../../data/terms";
+import { resources, terms } from "@/data/terms";
 import Link from "next/link";
 import { SquareArrowOutUpRight } from "lucide-react";
 import { statuses } from "@/data/status";

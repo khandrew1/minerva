@@ -1,8 +1,8 @@
 "use client";
-import { CardFooter } from "../ui/card";
-import { Field } from "../ui/field";
-import { Button } from "../ui/button";
-import { useFields } from "../../hooks/use-fields";
+import { CardFooter } from "@/components/ui/card";
+import { Field } from "@/components/ui/field";
+import { Button } from "@/components/ui/button";
+import { useFields } from "@/hooks/use-fields";
 
 const Footer = () => {
   const {

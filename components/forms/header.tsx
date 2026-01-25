@@ -1,6 +1,6 @@
 "use client";
-import { CardHeader } from "../ui/card";
-import { useFields } from "../../hooks/use-fields";
+import { CardHeader } from "@/components/ui/card";
+import { useFields } from "@/hooks/use-fields";
 
 const Header = () => {
   const {

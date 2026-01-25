@@ -7,9 +7,9 @@ import {
   teams,
   affiliations,
 } from "../data/information";
-import { countries } from "../data/countries";
-import { schools } from "../data/schools";
-import { Id } from "../convex/_generated/dataModel";
+import { countries } from "@/data/countries";
+import { schools } from "@/data/schools";
+import { Id } from "@/convex/_generated/dataModel";
 
 export type Shirt = (typeof shirts)[number];
 export type Gender = (typeof genders)[number];

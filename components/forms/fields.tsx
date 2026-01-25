@@ -1,7 +1,7 @@
 "use client";
 import { CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
-import { useFields } from "../../hooks/use-fields";
+import { useFields } from "@/hooks/use-fields";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "sonner";
 
