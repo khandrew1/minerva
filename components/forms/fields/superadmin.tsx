@@ -437,4 +437,5 @@ export const defaultValues = {
   gender: "",
   shirt: "",
   terms: false,
+  status: "PENDING",
 };

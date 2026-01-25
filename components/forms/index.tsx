@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import Footer from "@/components/forms/footer";
 import Header from "@/components/forms/header";
 import Fields from "./fields";
-import favicon from "@/favicon.ico";
+import favicon from "../../app/favicon.ico";
 import Image from "next/image";
 
 const Form = () => {

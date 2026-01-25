@@ -299,40 +299,6 @@ export const fields = [
       );
     },
   },
-  {
-    name: "status",
-    children: (field: any) => {
-      const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
-      return (
-        <Field data-invalid={isInvalid}>
-          <FieldLabel htmlFor={field.name} className="text-primary">
-            Status
-          </FieldLabel>
-          <Select
-            name={field.name}
-            value={field.state.value}
-            onValueChange={field.handleChange}
-          >
-            <SelectTrigger
-              id="form-tanstack-select-language"
-              aria-invalid={isInvalid}
-              className="min-w-30"
-            >
-              <SelectValue placeholder="Select" />
-            </SelectTrigger>
-            <SelectContent position="item-aligned">
-              {statuses.map((status) => (
-                <SelectItem key={status} value={status}>
-                  {status}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {isInvalid && <FieldError errors={field.state.meta.errors} />}
-        </Field>
-      );
-    },
-  },
 ];
 
 export const defaultValues = {
@@ -344,4 +310,5 @@ export const defaultValues = {
   gender: "",
   shirt: "",
   terms: false,
+  status: "PENDING",
 };
