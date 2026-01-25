@@ -115,7 +115,7 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-.designverse.root {
+.designverse {
   --primary: #654831;
   --card: #f0d9c1;
   --input: #fff;
