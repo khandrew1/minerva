@@ -119,6 +119,7 @@
   --primary: #654831;
   --card: #f0d9c1;
   --input: #fff;
+  --muted-foreground: #9f7555;
 }
 
 @layer base {

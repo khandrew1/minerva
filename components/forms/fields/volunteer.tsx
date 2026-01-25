@@ -72,6 +72,7 @@ export const fields = [
             First Name<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
+            className="text-primary"
             id={field.name}
             name={field.name}
             value={field.state.value}
@@ -96,6 +97,7 @@ export const fields = [
             Last Name<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
+            className="text-primary"
             id={field.name}
             name={field.name}
             value={field.state.value}
@@ -120,6 +122,7 @@ export const fields = [
             Email Address<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
+            className="text-primary"
             id={field.name}
             name={field.name}
             value={field.state.value}
@@ -144,6 +147,7 @@ export const fields = [
             Phone Number<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
+            className="text-primary"
             id={field.name}
             name={field.name}
             value={field.state.value}
@@ -168,6 +172,7 @@ export const fields = [
             Discord Username<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
+            className="text-primary"
             id={field.name}
             name={field.name}
             value={field.state.value}
@@ -201,7 +206,9 @@ export const fields = [
             {genders.map((gender) => (
               <div className="flex items-center space-x-2" key={gender}>
                 <RadioGroupItem value={gender} id={gender} />
-                <Label htmlFor={gender}>{gender}</Label>
+                <Label className="text-primary" htmlFor={gender}>
+                  {gender}
+                </Label>
               </div>
             ))}
           </RadioGroup>
@@ -229,7 +236,9 @@ export const fields = [
             {shirts.map((shirt) => (
               <div className="flex items-center space-x-2" key={shirt}>
                 <RadioGroupItem value={shirt} id={shirt} />
-                <Label htmlFor={shirt}>{shirt}</Label>
+                <Label className="text-primary" htmlFor={shirt}>
+                  {shirt}
+                </Label>
               </div>
             ))}
           </RadioGroup>
@@ -248,7 +257,7 @@ export const fields = [
             Terms and Conditions<span className="text-red-500">*</span>
           </FieldLabel>
           <FieldContent className="text-sm">
-            <ul className="list-disc mx-3">
+            <ul className="list-disc mx-3 text-primary">
               {terms.map((term) => (
                 <li key={term}>{term}</li>
               ))}
@@ -257,7 +266,11 @@ export const fields = [
 
           <div className="flex flex-col text-sm">
             {resources.map(({ name, url }) => (
-              <Link href={url} key={name} className="flex gap-2 items-center">
+              <Link
+                href={url}
+                key={name}
+                className="flex gap-2 items-center text-primary"
+              >
                 {name}
                 <SquareArrowOutUpRight size={16} />
               </Link>
@@ -272,7 +285,9 @@ export const fields = [
               id="terms"
             />
             <div className="grid gap-2">
-              <Label htmlFor="terms">Accept terms and conditions</Label>
+              <Label htmlFor="terms" className="text-primary">
+                Accept terms and conditions
+              </Label>
               <p className="text-muted-foreground text-sm">
                 By clicking this checkbox, you agree to the terms and
                 conditions.
