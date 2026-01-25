@@ -29,13 +29,13 @@ const Template = ({ children, name, preview }: TemplateProps) => {
         <Body className="mx-auto my-auto bg-white px-2 font-sans">
           <Container className="mx-auto my-10 max-w-116.25 rounded border border-solid border-[#eaeaea] p-[20px]">
             <Section className="mt-8">
-              <Img
+              {/* <Img
                 src={config.email.logo}
                 width="100"
                 height="100"
                 alt={config.name}
                 className="mx-auto my-0"
-              />
+              /> */}
             </Section>
             <Heading className="mx-0 my-5 p-0 text-center text-xl font-normal text-black">
               Thank you for applying!

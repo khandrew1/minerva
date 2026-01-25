@@ -1,6 +1,5 @@
 import { Resend } from "resend";
 import Email from "@/components/email";
-import { render } from "@react-email/render";
 
 type EmailType = "CONFIRMATION" | "ACCEPTANCE" | "REJECTION";
 
