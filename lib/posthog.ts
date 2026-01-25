@@ -1,4 +1,4 @@
-import { EmailPayload } from "@/app/api/email/route";
+import { EmailPayload } from "@/types/email";
 import posthog from "posthog-js";
 import { CreateEmailResponse } from "resend";
 

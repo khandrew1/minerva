@@ -1,14 +1,6 @@
 import { Resend } from "resend";
 import Email from "@/components/email";
-
-type EmailType = "CONFIRMATION" | "ACCEPTANCE" | "REJECTION";
-
-export type EmailPayload = {
-  name: string;
-  position: string;
-  preview: string;
-  type: EmailType;
-};
+import { EmailType } from "@/types/email";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 

@@ -13,9 +13,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <ThemeProvider>
       <AuthKitProvider>
         <ConvexClientProvider>
-          <QueryClientProvider client={client}>
-            {children}
-          </QueryClientProvider>{" "}
+          <QueryClientProvider client={client}>{children}</QueryClientProvider>
         </ConvexClientProvider>
       </AuthKitProvider>
     </ThemeProvider>

@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { SuperUser } from "@/types/users";
+import { EmailType } from "@/types/email";
 
 type Role = "judge" | "participant" | "superadmin" | "volunteer";
-type EmailType = "CONFIRMATION" | "ACCEPTANCE" | "REJECTION";
 
 interface SendEmailPayload {
   role: Role;
