@@ -16,7 +16,7 @@ import { schools as Schools } from "../data/schools";
 import { statuses as Statuses } from "../data/status";
 
 export const union = <const T extends readonly [string, ...string[]]>(
-  values: T
+  values: T,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): Validator<any> => {
   return v.union(...values.map((value) => v.literal(value)));

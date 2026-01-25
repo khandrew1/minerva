@@ -4,7 +4,6 @@ import "./globals.css";
 import "web-streams-polyfill/polyfill";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/lib/providers";
-import { ThemeProvider } from "@/lib/theme-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
