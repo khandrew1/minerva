@@ -30,7 +30,7 @@ const Template = ({ children, name, preview }: TemplateProps) => {
           <Container className="mx-auto my-10 max-w-116.25 rounded border border-solid border-[#eaeaea] p-[20px]">
             <Section className="mt-8">
               <Img
-                src={config.email.logo}
+                src={config.logo}
                 width="100"
                 height="100"
                 alt={config.name}

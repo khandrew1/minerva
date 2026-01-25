@@ -4,6 +4,17 @@ import createMDX from "@next/mdx";
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
 
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "tqfjy845ra.ufs.sh",
+        port: "",
+        pathname: "/**",
+      },
+    ],
+  },
+
   async rewrites() {
     return [
       {
