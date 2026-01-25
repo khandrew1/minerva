@@ -1,4 +1,4 @@
-import { EmailPayload } from "../../lib/email";
+import { EmailPayload } from "@/app/api/email/route";
 import Acceptance from "../../emails/acceptance";
 import Confirmation from "../../emails/confirmation";
 import Rejection from "../../emails/rejection";
