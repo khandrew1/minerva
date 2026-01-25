@@ -8,6 +8,7 @@ interface SendEmailPayload {
   role: Role;
   type: EmailType;
   user: SuperUser;
+  tenant: string;
 }
 
 export const useSendEmail = () => {

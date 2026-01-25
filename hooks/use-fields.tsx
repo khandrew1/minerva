@@ -65,7 +65,19 @@ export const useFields = () => {
             role: "volunteer",
             type: "CONFIRMATION",
             user: result.user,
+            tenant: tenant.name,
           });
+
+          Posthog.email(
+            result.user.email,
+            {
+              name: result.user.firstname + result.user.lastname,
+              position: "volunteer",
+              type: "CONFIRMATION",
+              preview: "Thank you for applying.",
+            },
+            tenant.name,
+          );
         }
 
         return result;
@@ -97,7 +109,19 @@ export const useFields = () => {
             role: "participant",
             type: "CONFIRMATION",
             user: result.user,
+            tenant: tenant.name,
           });
+
+          Posthog.email(
+            result.user.email,
+            {
+              name: result.user.firstname + result.user.lastname,
+              position: "participant",
+              type: "CONFIRMATION",
+              preview: "Thank you for applying.",
+            },
+            tenant.name,
+          );
         }
 
         return result;
@@ -125,7 +149,19 @@ export const useFields = () => {
             role: "judge",
             type: "CONFIRMATION",
             user: result.user,
+            tenant: tenant.name,
           });
+
+          Posthog.email(
+            result.user.email,
+            {
+              name: result.user.firstname + result.user.lastname,
+              position: "judge",
+              type: "CONFIRMATION",
+              preview: "Thank you for applying.",
+            },
+            tenant.name,
+          );
         }
 
         return result;
@@ -156,7 +192,19 @@ export const useFields = () => {
             role: "superadmin",
             type: "CONFIRMATION",
             user: result.user,
+            tenant: tenant.name,
           });
+
+          Posthog.email(
+            result.user.email,
+            {
+              name: result.user.firstname + result.user.lastname,
+              position: "superadmin",
+              type: "CONFIRMATION",
+              preview: "Thank you for applying.",
+            },
+            tenant.name,
+          );
         }
 
         return result;
