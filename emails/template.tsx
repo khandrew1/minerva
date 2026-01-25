@@ -27,21 +27,21 @@ const Template = ({ children, name, preview }: TemplateProps) => {
       <Preview>{preview}</Preview>
       <Tailwind>
         <Body className="mx-auto my-auto bg-white px-2 font-sans">
-          <Container className="mx-auto my-10 max-w-116.25 rounded border border-solid border-[#eaeaea] p-[20px]">
-            <Section className="mt-8">
+          <Container className="mx-auto my-4 max-w-116.25 rounded border border-solid border-[#eaeaea] p-5">
+            <Section className="">
               <Img
                 src={config.logo}
-                width="100"
-                height="100"
+                width={194}
+                height={79}
                 alt={config.name}
                 className="mx-auto my-0"
               />
             </Section>
-            <Heading className="mx-0 my-5 p-0 text-center text-xl font-normal text-black">
+            <Heading className="mx-0 my-2 p-0 text-center text-xl font-normal text-black">
               Thank you for applying!
             </Heading>
             <Text className="leading-6 text-black">
-              Hello <strong>{name}</strong>,
+              Hello <strong>{name ?? "Insert Name"}</strong>,
             </Text>
             {children}
             <Text>
@@ -65,9 +65,9 @@ const Template = ({ children, name, preview }: TemplateProps) => {
             </Text>
             <Text className="text-xs leading-6 text-[#666666]">
               This invitation was intended for{" "}
-              <span className="text-black">{name}</span>. If you were not
-              expecting this email, you can ignore this email. If you are
-              concerned about your account&apos;s safety, please contact{" "}
+              <span className="text-black">{name ?? "Insert Name"}</span>. If
+              you were not expecting this email, you can ignore this email. If
+              you are concerned about your account&apos;s safety, please contact{" "}
               <Link href={`mailto:${config.email}`} className="text-blue-600">
                 {config.email}
               </Link>{" "}

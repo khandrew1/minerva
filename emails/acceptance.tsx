@@ -13,7 +13,7 @@ const Acceptance = ({ name, position, preview }: AcceptanceProps) => {
     <Template name={name} preview={preview}>
       <Text>
         🎉 Congratulations 🎉 You have been accepted into {config.name} as a{" "}
-        <strong>{position}</strong>
+        <strong>{position ?? "Insert Position"}</strong>
       </Text>
       <Text>
         We will be using Discord as our primary communication platform regarding
@@ -27,7 +27,6 @@ const Acceptance = ({ name, position, preview }: AcceptanceProps) => {
           Join Discord
         </Button>
       </Section>
-
       <Text>We look forward to seeing you there!</Text>
     </Template>
   );

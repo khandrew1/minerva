@@ -12,7 +12,8 @@ const Confirmation = ({ name, position, preview }: ConfirmationProps) => {
   return (
     <Template name={name} preview={preview}>
       <Text>
-        Thank you for applying as a <strong>{position}</strong>!
+        Thank you for applying as a{" "}
+        <strong>{position ?? "Insert Position"}</strong>!
       </Text>
       <Text>
         We appreciate your support towards {config.name}. Please keep an eye out
