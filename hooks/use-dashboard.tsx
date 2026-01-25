@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
+import { useTenant } from "./use-tenant";
 import * as participants from "@/components/dashboards/dashboards/participants";
 import * as judges from "@/components/dashboards/dashboards/judges";
 import * as superadmins from "@/components/dashboards/dashboards/superadmins";
@@ -61,9 +62,10 @@ const SET_STATUS_MANY_MUTATIONS = {
 
 export const useDashboard = () => {
   const { dashboard } = useParams<{ dashboard: slugs }>();
+  const { tenant } = useTenant();
   const slug = dashboard;
 
-  const data = useQuery(QUERIES[slug]);
+  const data = useQuery(QUERIES[slug], { tenant: tenant.name });
 
   const onDelete = useMutation(DELETE_MUTATIONS[slug]);
   const onDeleteMany = useMutation(DELETE_MANY_MUTATIONS[slug]);

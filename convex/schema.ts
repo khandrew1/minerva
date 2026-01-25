@@ -49,6 +49,7 @@ export default defineSchema({
     grade: grades,
     mlh_marketing: v.boolean(),
     status: statuses,
+    tenant: v.string(),
   }),
 
   judges: defineTable({
@@ -62,6 +63,7 @@ export default defineSchema({
     title: v.string(),
     organization: v.string(),
     status: statuses,
+    tenant: v.string(),
   }),
 
   superadmins: defineTable({
@@ -78,6 +80,7 @@ export default defineSchema({
     team: teams,
     status: statuses,
     authId: v.string(),
+    tenant: v.string(),
   }),
 
   volunteers: defineTable({
@@ -90,5 +93,6 @@ export default defineSchema({
     shirt: shirts,
     terms: v.boolean(),
     status: statuses,
+    tenant: v.string(),
   }),
 });

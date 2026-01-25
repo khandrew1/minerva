@@ -20,14 +20,18 @@ export const getbyid = query({
 });
 
 export const get = query({
-  args: {},
-  handler: async (ctx) => {
-    return await ctx.db.query("participants").collect();
+  args: { tenant: v.string() },
+  handler: async (ctx, { tenant }) => {
+    return await ctx.db
+      .query("participants")
+      .filter((q) => q.eq(q.field("tenant"), tenant))
+      .collect();
   },
 });
 
 export const add = mutation({
   args: {
+    tenant: v.string(),
     user: v.object({
       firstname: v.string(),
       lastname: v.string(),
@@ -44,7 +48,7 @@ export const add = mutation({
       mlh_marketing: v.boolean(),
     }),
   },
-  handler: async (ctx, { user }) => {
+  handler: async (ctx, { tenant, user }) => {
     const id = await ctx.db.insert("participants", {
       firstname: user.firstname,
       lastname: user.lastname,
@@ -60,6 +64,7 @@ export const add = mutation({
       grade: user.grade,
       mlh_marketing: user.mlh_marketing,
       status: "PENDING",
+      tenant: tenant,
     });
 
     const created = await ctx.db.get("participants", id);

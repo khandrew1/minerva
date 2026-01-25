@@ -33,7 +33,7 @@ export const useFields = () => {
   const slug = form;
   const { user } = useAuth();
 
-  const { headers } = useTenant();
+  const { headers, tenant } = useTenant();
 
   const add = useMutation(MUTATIONS[slug]);
   const sendEmail = useSendEmail();
@@ -46,6 +46,7 @@ export const useFields = () => {
     switch (slug) {
       case "volunteer": {
         const result = await add({
+          tenant: tenant.name,
           user: {
             firstname: firstname,
             lastname: lastname,
@@ -59,7 +60,7 @@ export const useFields = () => {
         });
 
         if (result.user) {
-          Posthog.pending("volunteer", result.user);
+          Posthog.pending("volunteer", result.user, tenant.name);
           await sendEmail.mutateAsync({
             role: "volunteer",
             type: "CONFIRMATION",
@@ -72,6 +73,7 @@ export const useFields = () => {
 
       case "participant": {
         const result = await add({
+          tenant: tenant.name,
           user: {
             firstname: firstname,
             lastname: lastname,
@@ -90,7 +92,7 @@ export const useFields = () => {
         });
 
         if (result.user) {
-          Posthog.pending("participant", result.user);
+          Posthog.pending("participant", result.user, tenant.name);
           await sendEmail.mutateAsync({
             role: "participant",
             type: "CONFIRMATION",
@@ -103,6 +105,7 @@ export const useFields = () => {
 
       case "judge": {
         const result = await add({
+          tenant: tenant.name,
           user: {
             firstname: firstname,
             lastname: lastname,
@@ -117,7 +120,7 @@ export const useFields = () => {
         });
 
         if (result.user) {
-          Posthog.pending("judge", result.user);
+          Posthog.pending("judge", result.user, tenant.name);
           await sendEmail.mutateAsync({
             role: "judge",
             type: "CONFIRMATION",
@@ -130,6 +133,7 @@ export const useFields = () => {
 
       case "superadmin": {
         const result = await add({
+          tenant: tenant.name,
           user: {
             firstname: firstname,
             lastname: lastname,
@@ -147,7 +151,7 @@ export const useFields = () => {
         });
 
         if (result.user) {
-          Posthog.pending("superadmin", result.user);
+          Posthog.pending("superadmin", result.user, tenant.name);
           await sendEmail.mutateAsync({
             role: "superadmin",
             type: "CONFIRMATION",

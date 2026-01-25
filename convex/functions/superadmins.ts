@@ -12,14 +12,18 @@ export const getbyid = query({
 });
 
 export const get = query({
-  args: {},
-  handler: async (ctx) => {
-    return await ctx.db.query("superadmins").collect();
+  args: { tenant: v.string() },
+  handler: async (ctx, { tenant }) => {
+    return await ctx.db
+      .query("superadmins")
+      .filter((q) => q.eq(q.field("tenant"), tenant))
+      .collect();
   },
 });
 
 export const add = mutation({
   args: {
+    tenant: v.string(),
     user: v.object({
       firstname: v.string(),
       lastname: v.string(),
@@ -35,7 +39,7 @@ export const add = mutation({
       authId: v.string(),
     }),
   },
-  handler: async (ctx, { user }) => {
+  handler: async (ctx, { tenant, user }) => {
     const id = await ctx.db.insert("superadmins", {
       firstname: user.firstname,
       lastname: user.lastname,
@@ -50,6 +54,7 @@ export const add = mutation({
       team: user.team,
       status: "PENDING",
       authId: user.authId,
+      tenant: tenant,
     });
 
     const created = await ctx.db.get("superadmins", id);
