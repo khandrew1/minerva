@@ -1,7 +1,7 @@
 import { EmailPayload } from "@/types/email";
-import Acceptance from "../../emails/acceptance";
-import Confirmation from "../../emails/confirmation";
-import Rejection from "../../emails/rejection";
+import Acceptance from "@/emails/acceptance";
+import Confirmation from "@/emails/confirmation";
+import Rejection from "@/emails/rejection";
 
 const Email = ({ type, name, position, preview }: EmailPayload) => {
   switch (type) {

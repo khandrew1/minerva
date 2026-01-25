@@ -10,7 +10,6 @@ import {
   IconInnerShadowTop,
   IconListDetails,
   IconReport,
-  IconSettings,
 } from "@tabler/icons-react";
 
 import { NavMain } from "@/components/dashboards/sidebar/primary";
