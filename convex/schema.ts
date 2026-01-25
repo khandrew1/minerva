@@ -50,6 +50,7 @@ export default defineSchema({
     mlh_marketing: v.boolean(),
     status: statuses,
     tenant: v.string(),
+    workos: v.string(),
   }),
 
   judges: defineTable({
@@ -64,6 +65,7 @@ export default defineSchema({
     organization: v.string(),
     status: statuses,
     tenant: v.string(),
+    workos: v.string(),
   }),
 
   superadmins: defineTable({
@@ -81,6 +83,7 @@ export default defineSchema({
     status: statuses,
     authId: v.string(),
     tenant: v.string(),
+    workos: v.string(),
   }),
 
   volunteers: defineTable({
@@ -94,5 +97,6 @@ export default defineSchema({
     terms: v.boolean(),
     status: statuses,
     tenant: v.string(),
+    workos: v.string(),
   }),
 });

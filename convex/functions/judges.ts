@@ -25,6 +25,7 @@ export const get = query({
 export const add = mutation({
   args: {
     tenant: v.string(),
+    workos: v.string(),
     user: v.object({
       firstname: v.string(),
       lastname: v.string(),
@@ -37,7 +38,7 @@ export const add = mutation({
       organization: v.string(),
     }),
   },
-  handler: async (ctx, { tenant, user }) => {
+  handler: async (ctx, { tenant, workos, user }) => {
     const id = await ctx.db.insert("judges", {
       firstname: user.firstname,
       lastname: user.lastname,
@@ -50,6 +51,7 @@ export const add = mutation({
       organization: user.organization,
       status: "PENDING",
       tenant: tenant,
+      workos: workos,
     });
 
     const created = await ctx.db.get("judges", id);

@@ -47,6 +47,7 @@ export const useFields = () => {
       case "volunteer": {
         const result = await add({
           tenant: tenant.name,
+          workos: user!.id,
           user: {
             firstname: firstname,
             lastname: lastname,
@@ -86,6 +87,7 @@ export const useFields = () => {
       case "participant": {
         const result = await add({
           tenant: tenant.name,
+          workos: user!.id,
           user: {
             firstname: firstname,
             lastname: lastname,
@@ -130,6 +132,7 @@ export const useFields = () => {
       case "judge": {
         const result = await add({
           tenant: tenant.name,
+          workos: user!.id,
           user: {
             firstname: firstname,
             lastname: lastname,
@@ -170,6 +173,7 @@ export const useFields = () => {
       case "superadmin": {
         const result = await add({
           tenant: tenant.name,
+          workos: user!.id,
           user: {
             firstname: firstname,
             lastname: lastname,

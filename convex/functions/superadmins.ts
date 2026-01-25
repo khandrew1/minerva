@@ -1,6 +1,7 @@
 import { query, mutation } from "../_generated/server";
 import { v } from "convex/values";
 import { genders, grades, majors, shirts, teams, ages } from "../schema";
+import { statuses } from "../../data/status";
 
 export const getbyid = query({
   args: { id: v.id("superadmins") },
@@ -24,6 +25,7 @@ export const get = query({
 export const add = mutation({
   args: {
     tenant: v.string(),
+    workos: v.string(),
     user: v.object({
       firstname: v.string(),
       lastname: v.string(),
@@ -39,7 +41,7 @@ export const add = mutation({
       authId: v.string(),
     }),
   },
-  handler: async (ctx, { tenant, user }) => {
+  handler: async (ctx, { tenant, workos, user }) => {
     const id = await ctx.db.insert("superadmins", {
       firstname: user.firstname,
       lastname: user.lastname,
@@ -55,6 +57,7 @@ export const add = mutation({
       status: "PENDING",
       authId: user.authId,
       tenant: tenant,
+      workos: workos,
     });
 
     const created = await ctx.db.get("superadmins", id);
@@ -110,11 +113,7 @@ export const deleteMany = mutation({
 export const setStatus = mutation({
   args: {
     id: v.id("superadmins"),
-    status: v.union(
-      v.literal("PENDING"),
-      v.literal("ACCEPTED"),
-      v.literal("REJECTED"),
-    ),
+    status: v.union(...statuses.map((s) => v.literal(s))),
   },
   handler: async (ctx, { id, status }) => {
     await ctx.db.patch(id, { status });
@@ -128,11 +127,7 @@ export const setStatus = mutation({
 export const setStatusMany = mutation({
   args: {
     ids: v.array(v.id("superadmins")),
-    status: v.union(
-      v.literal("PENDING"),
-      v.literal("ACCEPTED"),
-      v.literal("REJECTED"),
-    ),
+    status: v.union(...statuses.map((s) => v.literal(s))),
   },
   handler: async (ctx, { ids, status }) => {
     for (const id of ids) {

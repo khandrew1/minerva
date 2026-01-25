@@ -9,6 +9,7 @@ import {
   shirts,
   ages,
 } from "../schema";
+import { statuses } from "../../data/status";
 
 export const getbyid = query({
   args: { id: v.id("participants") },
@@ -32,6 +33,7 @@ export const get = query({
 export const add = mutation({
   args: {
     tenant: v.string(),
+    workos: v.string(),
     user: v.object({
       firstname: v.string(),
       lastname: v.string(),
@@ -48,7 +50,7 @@ export const add = mutation({
       mlh_marketing: v.boolean(),
     }),
   },
-  handler: async (ctx, { tenant, user }) => {
+  handler: async (ctx, { tenant, workos, user }) => {
     const id = await ctx.db.insert("participants", {
       firstname: user.firstname,
       lastname: user.lastname,
@@ -65,6 +67,7 @@ export const add = mutation({
       mlh_marketing: user.mlh_marketing,
       status: "PENDING",
       tenant: tenant,
+      workos: workos,
     });
 
     const created = await ctx.db.get("participants", id);
@@ -95,9 +98,9 @@ export const update = mutation({
   },
   handler: async (ctx, { id, updates }) => {
     await ctx.db.patch(id, updates);
-    const participant = await ctx.db.get("participants", id);
-    if (!participant) return null;
-    return { id: participant._id, user: participant };
+    const updated = await ctx.db.get("participants", id);
+    if (!updated) return null;
+    return { id: updated._id, user: updated };
   },
 });
 
@@ -122,11 +125,7 @@ export const deleteMany = mutation({
 export const setStatus = mutation({
   args: {
     id: v.id("participants"),
-    status: v.union(
-      v.literal("PENDING"),
-      v.literal("ACCEPTED"),
-      v.literal("REJECTED"),
-    ),
+    status: v.union(...statuses.map((s) => v.literal(s))),
   },
   handler: async (ctx, { id, status }) => {
     await ctx.db.patch(id, { status });
@@ -140,11 +139,7 @@ export const setStatus = mutation({
 export const setStatusMany = mutation({
   args: {
     ids: v.array(v.id("participants")),
-    status: v.union(
-      v.literal("PENDING"),
-      v.literal("ACCEPTED"),
-      v.literal("REJECTED"),
-    ),
+    status: v.union(...statuses.map((s) => v.literal(s))),
   },
   handler: async (ctx, { ids, status }) => {
     for (const id of ids) {
