@@ -12,7 +12,7 @@ const Form = () => {
   } = useTenant();
 
   return (
-    <div className="flex justify-center flex-col items-center gap-4">
+    <div className="flex justify-center flex-col items-center gap-4 p-4">
       <Image src={logo} alt="logo" width={200} height={200} />
       <Card className="w-full sm:max-w-md border-none">
         <Header />
