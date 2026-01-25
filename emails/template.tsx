@@ -69,7 +69,7 @@ const Template = ({ children, name, preview }: TemplateProps) => {
               expecting this email, you can ignore this email. If you are
               concerned about your account&apos;s safety, please contact{" "}
               <Link href={`mailto:${config.email}`} className="text-blue-600">
-                {config.email_address}
+                {config.email}
               </Link>{" "}
               to get in touch with us.
             </Text>
