@@ -111,7 +111,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Email Address<span className="text-red-500">*</span>
+            Last Name<span className="text-red-500">*</span>
           </FieldLabel>
           <Input
             id={field.name}
@@ -120,7 +120,7 @@ export const fields = [
             onBlur={field.handleBlur}
             onChange={(e) => field.handleChange(e.target.value)}
             aria-invalid={isInvalid}
-            placeholder="John"
+            placeholder="Doe"
             autoComplete="off"
           />
           {isInvalid && <FieldError errors={field.state.meta.errors} />}

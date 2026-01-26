@@ -125,7 +125,7 @@ export const fields = [
             onBlur={field.handleBlur}
             onChange={(e) => field.handleChange(e.target.value)}
             aria-invalid={isInvalid}
-            placeholder="John"
+            placeholder="Doe"
             autoComplete="off"
           />
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
