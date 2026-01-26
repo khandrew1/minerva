@@ -26,11 +26,6 @@ import {
 } from "@/components/ui/sidebar";
 
 const data = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
   navMain: [
     {
       title: "Superadmins",
@@ -45,6 +40,11 @@ const data = {
     {
       title: "Participants",
       url: "/dashboards/participants",
+      icon: IconListDetails,
+    },
+    {
+      title: "Volunteers",
+      url: "/dashboards/volunteers",
       icon: IconListDetails,
     },
   ],
