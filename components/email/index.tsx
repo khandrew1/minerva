@@ -1,4 +1,4 @@
-import { EmailPayload } from "@/types/email";
+import { type EmailPayload } from "@/types/email";
 import Acceptance from "@/emails/acceptance";
 import Confirmation from "@/emails/confirmation";
 import Rejection from "@/emails/rejection";

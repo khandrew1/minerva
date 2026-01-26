@@ -18,8 +18,11 @@
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
     "isolatedModules": true,
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "@/*": ["../*"]
+    }
   },
-  "include": ["./**/*", "../lib/posthog.ts"],
+  "include": ["./**/*", "../**/*.ts"],
   "exclude": ["./_generated"]
 }
