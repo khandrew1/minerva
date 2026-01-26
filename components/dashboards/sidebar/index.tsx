@@ -11,6 +11,8 @@ import {
   IconListDetails,
   IconReport,
 } from "@tabler/icons-react";
+import Image from "next/image";
+import { useTenant } from "@/hooks/use-tenant";
 
 import { NavMain } from "@/components/dashboards/sidebar/primary";
 import { NavSecondary } from "@/components/dashboards/sidebar/secondary";
@@ -24,6 +26,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import Link from "next/link";
 
 const data = {
   navMain: [
@@ -123,21 +126,17 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const {
+    tenant: { logo, domain },
+  } = useTenant();
+
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
-            >
-              <a href="#">
-                <IconInnerShadowTop className="size-5!" />
-                <span className="text-base font-semibold">Acme Inc.</span>
-              </a>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+        <SidebarMenu className="flex items-center justify-center">
+          <Link href={domain}>
+            <Image src={logo} alt="logo" width={150} height={150} />
+          </Link>
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>

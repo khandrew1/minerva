@@ -7,7 +7,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Drawer,
@@ -19,11 +18,20 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import { IconDotsVertical } from "@tabler/icons-react";
+import { IconDotsVertical, IconCopy, IconCheck } from "@tabler/icons-react";
 import { ColumnDef } from "@tanstack/react-table";
 import { z } from "zod";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { schema as superadminSchema } from "@/components/forms/fields/superadmin";
+import { statuses } from "@/data/status";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useState } from "react";
 
 export const metadata = {
   title: "Superadmins",
@@ -33,6 +41,13 @@ export const schema = superadminSchema;
 
 function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
   const isMobile = useIsMobile();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(item.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <Drawer direction={isMobile ? "bottom" : "right"}>
@@ -43,25 +58,79 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader className="gap-1">
-          <DrawerTitle>{item.firstname}</DrawerTitle>
-          <DrawerDescription>Superadmin details</DrawerDescription>
+          <DrawerTitle>
+            {item.firstname} {item.lastname}
+          </DrawerTitle>
+          <DrawerDescription className="flex items-center gap-2">
+            {item.email}
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-5 w-5 p-0"
+              onClick={handleCopyEmail}
+            >
+              {copied ? (
+                <IconCheck className="h-4 w-4" />
+              ) : (
+                <IconCopy className="h-4 w-4" />
+              )}
+            </Button>
+          </DrawerDescription>
         </DrawerHeader>
         <div className="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
-          <form className="flex flex-col gap-4">
-            <div className="flex flex-col gap-3">
-              <Label htmlFor="first">First Name</Label>
-              <Input id="first" defaultValue={item.firstname} />
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Phone</Label>
+              <p>{item.telephone}</p>
             </div>
-            <div className="flex flex-col gap-3">
-              <Label htmlFor="last">Last Name</Label>
-              <Input id="last" defaultValue={item.lastname} />
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Discord</Label>
+              <p>{item.discord}</p>
             </div>
-          </form>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Gender</Label>
+              <p>{item.gender}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Shirt Size</Label>
+              <p>{item.shirt}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Major</Label>
+              <p>{item.major}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Team</Label>
+              <p>{item.team}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Grade</Label>
+              <p>{item.grade}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Age</Label>
+              <p>{item.age}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Status</Label>
+              <Select defaultValue={item.status || "PENDING"}>
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {statuses.map((status) => (
+                    <SelectItem key={status} value={status}>
+                      {status}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
         </div>
         <DrawerFooter>
-          <Button>Submit</Button>
           <DrawerClose asChild>
-            <Button variant="outline">Done</Button>
+            <Button variant="outline">Close</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
