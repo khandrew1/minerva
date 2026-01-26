@@ -93,7 +93,7 @@ export const DataTable = ({ dashboard }: any) => {
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
     meta: {
-      onDelete: (id) => onDelete(id),
+      onDelete: (id) => onDelete({ id }),
       onUpdate: (obj) => onUpdate(obj),
       setStatus: (status) => setStatus(status),
       setStatusMany: (ids: string[], status: string) =>
