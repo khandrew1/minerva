@@ -36,8 +36,6 @@ const Wrapper = ({ form, tenant, user }: WrapperProps) => {
     tenant: { logo },
   } = useTenant();
 
-  console.log(status, user.id);
-
   if (status === undefined) return null;
 
   return (
