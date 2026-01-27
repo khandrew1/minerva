@@ -1,1 +1,1 @@
-export const statuses = ["ACCEPTED", "PENDING", "REJECTED"] as const;
+export const statuses = ["ACCEPTANCE", "PENDING", "REJECTION"] as const;

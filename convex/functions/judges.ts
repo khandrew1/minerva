@@ -17,7 +17,9 @@ export const getstatus = query({
   handler: async (ctx, { tenant, workos }) => {
     const judge = await ctx.db
       .query("judges")
-      .filter((q) => q.and(q.eq(q.field("tenant"), tenant), q.eq(q.field("workos"), workos)))
+      .filter((q) =>
+        q.and(q.eq(q.field("tenant"), tenant), q.eq(q.field("workos"), workos)),
+      )
       .first();
 
     if (!judge) return null;

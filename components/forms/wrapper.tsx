@@ -2,6 +2,14 @@
 
 import { api } from "@/convex/_generated/api";
 import { useQuery } from "convex/react";
+import { Card } from "@/components/ui/card";
+import Footer from "@/components/forms/footer";
+import Header from "@/components/forms/header";
+import Fields from "./fields";
+import Status from "@/components/forms/status";
+import Image from "next/image";
+import { slugs } from "@/hooks/use-fields";
+import { useTenant } from "@/hooks/use-tenant";
 
 const GET_STATUSES = {
   participant: api.functions.participants.getstatus,
@@ -10,15 +18,42 @@ const GET_STATUSES = {
   volunteer: api.functions.volunteers.getstatus,
 } as const;
 
-const Wrapper = ({ form, tenant, user }) => {
-  const query = useQuery(GET_STATUSES[form], {
+interface WrapperProps {
+  form: slugs;
+  tenant: string;
+  user: {
+    id: string;
+  };
+}
+
+const Wrapper = ({ form, tenant, user }: WrapperProps) => {
+  const status = useQuery(GET_STATUSES[form], {
     tenant: tenant.toLowerCase(),
     workos: user.id,
   });
 
-  console.log(tenant.toLowerCase(), user.id, form, query);
+  const {
+    tenant: { logo },
+  } = useTenant();
 
-  return <div>Wrapper</div>;
+  console.log(status, user.id);
+
+  if (status === undefined) return null;
+
+  return (
+    <>
+      <Image src={logo} alt="logo" width={200} height={200} />
+      {status ? (
+        <Status status={status} />
+      ) : (
+        <Card className="w-full sm:max-w-md border-none">
+          <Header />
+          <Fields />
+          <Footer />
+        </Card>
+      )}
+    </>
+  );
 };
 
 export default Wrapper;
