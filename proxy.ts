@@ -3,7 +3,12 @@ import { authkitMiddleware } from "@workos-inc/authkit-nextjs";
 export default authkitMiddleware({
   middlewareAuth: {
     enabled: true,
-    unauthenticatedPaths: ["/", "/api/email"],
+    unauthenticatedPaths: [
+      "/",
+      "/api/email",
+      "/designverse/forms/judge",
+      "/designverse/forms/participant",
+    ],
   },
 });
 

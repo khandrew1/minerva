@@ -17,7 +17,9 @@ const Fields = () => {
       onSubmit: schema,
     },
     onSubmit: async ({ value }) => {
-      toast.success("Submitted Nicely");
+      toast.success(
+        `Thank you for applying. You will receive a confirmation email shortly at ${value.email}`,
+      );
       onSubmit(value);
     },
   });

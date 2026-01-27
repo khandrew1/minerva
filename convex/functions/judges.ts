@@ -12,6 +12,19 @@ export const getbyid = query({
   },
 });
 
+export const getstatus = query({
+  args: { tenant: v.string(), workos: v.string() },
+  handler: async (ctx, { tenant, workos }) => {
+    const judge = await ctx.db
+      .query("judges")
+      .filter((q) => q.and(q.eq(q.field("tenant"), tenant), q.eq(q.field("workos"), workos)))
+      .first();
+
+    if (!judge) return null;
+    return judge.status;
+  },
+});
+
 export const get = query({
   args: { tenant: v.string() },
   handler: async (ctx, { tenant }) => {

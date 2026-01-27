@@ -30,6 +30,21 @@ export const get = query({
   },
 });
 
+export const getstatus = query({
+  args: { tenant: v.string(), workos: v.string() },
+  handler: async (ctx, { tenant, workos }) => {
+    const participant = await ctx.db
+      .query("participants")
+      .filter((q) =>
+        q.and(q.eq(q.field("tenant"), tenant), q.eq(q.field("workos"), workos)),
+      )
+      .first();
+
+    if (!participant) return null;
+    return participant.status;
+  },
+});
+
 export const add = mutation({
   args: {
     tenant: v.string(),
