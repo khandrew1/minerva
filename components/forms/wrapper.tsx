@@ -12,10 +12,10 @@ import { slugs } from "@/hooks/use-fields";
 import { useTenant } from "@/hooks/use-tenant";
 
 const GET_STATUSES = {
-  participant: api.functions.participants.getstatus,
-  judge: api.functions.judges.getstatus,
-  superadmin: api.functions.superadmins.getstatus,
-  volunteer: api.functions.volunteers.getstatus,
+  participant: api.participants.getstatus,
+  judge: api.judges.getstatus,
+  superadmin: api.superadmins.getstatus,
+  volunteer: api.volunteers.getstatus,
 } as const;
 
 interface WrapperProps {

@@ -19,45 +19,45 @@ const DASHBOARDS = {
 } as const;
 
 const QUERIES = {
-  participants: api.functions.participants.get,
-  judges: api.functions.judges.get,
-  superadmins: api.functions.superadmins.get,
-  volunteers: api.functions.volunteers.get,
+  participants: api.participants.get,
+  judges: api.judges.get,
+  superadmins: api.superadmins.get,
+  volunteers: api.volunteers.get,
 } as const;
 
 const DELETE_MUTATIONS = {
-  participants: api.functions.participants.remove,
-  judges: api.functions.judges.remove,
-  superadmins: api.functions.superadmins.remove,
-  volunteers: api.functions.volunteers.remove,
+  participants: api.participants.remove,
+  judges: api.judges.remove,
+  superadmins: api.superadmins.remove,
+  volunteers: api.volunteers.remove,
 } as const;
 
 const DELETE_MANY_MUTATIONS = {
-  participants: api.functions.participants.deleteMany,
-  judges: api.functions.judges.deleteMany,
-  superadmins: api.functions.superadmins.deleteMany,
-  volunteers: api.functions.volunteers.deleteMany,
+  participants: api.participants.deleteMany,
+  judges: api.judges.deleteMany,
+  superadmins: api.superadmins.deleteMany,
+  volunteers: api.volunteers.deleteMany,
 } as const;
 
 const UPDATE_MUTATIONS = {
-  participants: api.functions.participants.update,
-  judges: api.functions.judges.update,
-  superadmins: api.functions.superadmins.update,
-  volunteers: api.functions.volunteers.update,
+  participants: api.participants.update,
+  judges: api.judges.update,
+  superadmins: api.superadmins.update,
+  volunteers: api.volunteers.update,
 } as const;
 
 const SET_STATUS_MUTATIONS = {
-  participants: api.functions.participants.setStatus,
-  judges: api.functions.judges.setStatus,
-  superadmins: api.functions.superadmins.setStatus,
-  volunteers: api.functions.volunteers.setStatus,
+  participants: api.participants.setStatus,
+  judges: api.judges.setStatus,
+  superadmins: api.superadmins.setStatus,
+  volunteers: api.volunteers.setStatus,
 } as const;
 
 const SET_STATUS_MANY_MUTATIONS = {
-  participants: api.functions.participants.setStatusMany,
-  judges: api.functions.judges.setStatusMany,
-  superadmins: api.functions.superadmins.setStatusMany,
-  volunteers: api.functions.volunteers.setStatusMany,
+  participants: api.participants.setStatusMany,
+  judges: api.judges.setStatusMany,
+  superadmins: api.superadmins.setStatusMany,
+  volunteers: api.volunteers.setStatusMany,
 } as const;
 
 export const useDashboard = () => {

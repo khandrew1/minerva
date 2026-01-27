@@ -8,10 +8,10 @@
  * @module
  */
 
-import type * as functions_judges from "../functions/judges.js";
-import type * as functions_participants from "../functions/participants.js";
-import type * as functions_superadmins from "../functions/superadmins.js";
-import type * as functions_volunteers from "../functions/volunteers.js";
+import type * as judges from "../judges.js";
+import type * as participants from "../participants.js";
+import type * as superadmins from "../superadmins.js";
+import type * as volunteers from "../volunteers.js";
 
 import type {
   ApiFromModules,
@@ -20,10 +20,10 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  "functions/judges": typeof functions_judges;
-  "functions/participants": typeof functions_participants;
-  "functions/superadmins": typeof functions_superadmins;
-  "functions/volunteers": typeof functions_volunteers;
+  judges: typeof judges;
+  participants: typeof participants;
+  superadmins: typeof superadmins;
+  volunteers: typeof volunteers;
 }>;
 
 /**

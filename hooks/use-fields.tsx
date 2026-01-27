@@ -22,10 +22,10 @@ const FIELDS = {
 } as const;
 
 const MUTATIONS = {
-  participant: api.functions.participants.add,
-  judge: api.functions.judges.add,
-  superadmin: api.functions.superadmins.add,
-  volunteer: api.functions.volunteers.add,
+  participant: api.participants.add,
+  judge: api.judges.add,
+  superadmin: api.superadmins.add,
+  volunteer: api.volunteers.add,
 } as const;
 
 export const useFields = () => {

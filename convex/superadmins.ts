@@ -1,7 +1,7 @@
-import { query, mutation } from "../_generated/server";
+import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
-import { genders, grades, majors, shirts, teams, ages } from "../schema";
-import { statuses } from "../../data/status";
+import { genders, grades, majors, shirts, teams, ages } from "./schema";
+import { statuses } from "../data/status";
 
 export const getbyid = query({
   args: { id: v.id("superadmins") },
