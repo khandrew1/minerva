@@ -6,6 +6,7 @@ import {
   majors,
   teams,
   affiliations,
+  dietrestrictions,
 } from "../data/information";
 import { countries } from "@/data/countries";
 import { schools } from "@/data/schools";
@@ -20,6 +21,7 @@ export type Team = (typeof teams)[number];
 export type Affiliation = (typeof affiliations)[number];
 export type Country = (typeof countries)[number];
 export type School = (typeof schools)[number];
+export type DietRestrictions = (typeof dietrestrictions)[number];
 
 export interface User {
   firstname: string;
@@ -28,6 +30,7 @@ export interface User {
   telephone: string;
   gender: Gender;
   shirt: Shirt;
+  dietrestriction: DietRestrictions;
 }
 
 export type Participant = User & {

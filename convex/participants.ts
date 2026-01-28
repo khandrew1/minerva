@@ -2,6 +2,7 @@ import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import {
   countries,
+  dietrestrictions,
   genders,
   grades,
   majors,
@@ -63,6 +64,7 @@ export const add = mutation({
       school: schools,
       grade: grades,
       mlh_marketing: v.boolean(),
+      dietrestriction: dietrestrictions,
     }),
   },
   handler: async (ctx, { tenant, workos, user }) => {
@@ -80,6 +82,7 @@ export const add = mutation({
       school: user.school,
       grade: user.grade,
       mlh_marketing: user.mlh_marketing,
+      dietrestriction: user.dietrestriction,
       status: "PENDING",
       tenant: tenant,
       workos: workos,
@@ -109,6 +112,7 @@ export const update = mutation({
       school: schools,
       grade: grades,
       mlh_marketing: v.boolean(),
+      dietrestriction: dietrestrictions,
     }),
   },
   handler: async (ctx, { id, updates }) => {

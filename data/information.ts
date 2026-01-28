@@ -1,5 +1,16 @@
 export const shirts = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 
+export const dietrestrictions = [
+  "Halal",
+  "Kosher",
+  "Vegetarian",
+  "Vegan",
+  "Gluten-free",
+  "Dairy-free",
+  "Nut-free",
+  "None",
+] as const;
+
 export const affiliations = ["Professor", "Industry", "Student"] as const;
 
 export const teams = [

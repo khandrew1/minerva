@@ -7,7 +7,12 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import * as z from "zod";
-import { affiliations, genders, shirts } from "@/data/information";
+import {
+  affiliations,
+  dietrestrictions,
+  genders,
+  shirts,
+} from "@/data/information";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -56,6 +61,11 @@ export const schema = z.object({
   gender: z.literal(genders, "Please select a valid gender."),
 
   shirt: z.literal(shirts, "Please select a valid shirt size."),
+
+  dietrestrictions: z.literal(
+    dietrestrictions,
+    "Please select a valid diet restriction.",
+  ),
 
   terms: z.literal(true, "You must accept the terms and conditions."),
 
@@ -303,6 +313,36 @@ export const fields = [
     },
   },
   {
+    name: "dietrestrictions",
+    children: (field: any) => {
+      const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+      return (
+        <Field data-invalid={isInvalid}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
+            Diet Restrictions<span className="text-red-500">*</span>
+          </FieldLabel>
+
+          <RadioGroup
+            name={field.name}
+            value={field.state.value}
+            onValueChange={field.handleChange}
+            className="grid grid-cols-3"
+          >
+            {dietrestrictions.map((restriction) => (
+              <div className="flex items-center space-x-2" key={restriction}>
+                <RadioGroupItem value={restriction} id={restriction} />
+                <Label className="text-primary" htmlFor={restriction}>
+                  {restriction}
+                </Label>
+              </div>
+            ))}
+          </RadioGroup>
+          {isInvalid && <FieldError errors={field.state.meta.errors} />}
+        </Field>
+      );
+    },
+  },
+  {
     name: "terms",
     children: (field: any) => {
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
@@ -366,6 +406,7 @@ export const defaultValues = {
   organization: "",
   gender: "",
   shirt: "",
+  dietrestrictions: "None",
   terms: false,
   status: "PENDING",
 };

@@ -1,6 +1,14 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
-import { genders, grades, majors, shirts, teams, ages } from "./schema";
+import {
+  dietrestrictions,
+  genders,
+  grades,
+  majors,
+  shirts,
+  teams,
+  ages,
+} from "./schema";
 import { statuses } from "../data/status";
 
 export const getbyid = query({
@@ -54,6 +62,7 @@ export const add = mutation({
       grade: grades,
       team: teams,
       authId: v.string(),
+      dietrestriction: dietrestrictions,
     }),
   },
   handler: async (ctx, { tenant, workos, user }) => {
@@ -69,6 +78,7 @@ export const add = mutation({
       age: user.age,
       grade: user.grade,
       team: user.team,
+      dietrestriction: user.dietrestriction,
       status: "PENDING",
       authId: user.authId,
       tenant: tenant,
@@ -97,6 +107,7 @@ export const update = mutation({
       age: ages,
       grade: grades,
       team: teams,
+      dietrestriction: dietrestrictions,
     }),
   },
   handler: async (ctx, { id, updates }) => {
