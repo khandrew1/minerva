@@ -406,7 +406,7 @@ export const defaultValues = {
   organization: "",
   gender: "",
   shirt: "",
-  dietrestrictions: "None",
+  dietrestrictions: "",
   terms: false,
   status: "PENDING",
 };

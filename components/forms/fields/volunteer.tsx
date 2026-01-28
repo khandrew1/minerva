@@ -7,7 +7,12 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import * as z from "zod";
-import { dietrestrictions, genders, shirts } from "@/data/information";
+import {
+  availabilities,
+  dietrestrictions,
+  genders,
+  shirts,
+} from "@/data/information";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -53,6 +58,10 @@ export const schema = z.object({
     dietrestrictions,
     "Please select a valid diet restriction.",
   ),
+
+  availabilities: z
+    .array(z.literal(availabilities))
+    .min(1, "Please select at least one availability."),
 
   terms: z.literal(true, "You must accept the terms and conditions."),
 
@@ -276,6 +285,48 @@ export const fields = [
     },
   },
   {
+    name: "availabilities",
+    children: (field: any) => {
+      const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+      return (
+        <Field data-invalid={isInvalid}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
+            Availabilities<span className="text-red-500">*</span>
+          </FieldLabel>
+          <div className="grid grid-cols-2 gap-4">
+            {availabilities.map((availability) => (
+              <div className="flex items-center space-x-2" key={availability}>
+                <Checkbox
+                  checked={field.state.value.includes(availability)}
+                  onCheckedChange={(checked) => {
+                    const currentValue = field.state.value || [];
+                    if (checked) {
+                      field.handleChange([...currentValue, availability]);
+                    } else {
+                      field.handleChange(
+                        currentValue.filter(
+                          (item: string) => item !== availability,
+                        ),
+                      );
+                    }
+                  }}
+                  id={`availability-${availability}`}
+                />
+                <Label
+                  className="text-primary"
+                  htmlFor={`availability-${availability}`}
+                >
+                  {availability}
+                </Label>
+              </div>
+            ))}
+          </div>
+          {isInvalid && <FieldError errors={field.state.meta.errors} />}
+        </Field>
+      );
+    },
+  },
+  {
     name: "terms",
     children: (field: any) => {
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
@@ -337,7 +388,8 @@ export const defaultValues = {
   discord: "",
   gender: "",
   shirt: "",
-  dietrestrictions: "None",
+  dietrestrictions: "",
+  availabilities: [],
   terms: false,
   status: "PENDING",
 };

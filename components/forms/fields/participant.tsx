@@ -573,7 +573,7 @@ export const defaultValues = {
   grade: "",
   gender: "",
   shirt: "",
-  dietrestrictions: "None",
+  dietrestrictions: "",
   terms: false,
   mlh: false,
   status: "PENDING",

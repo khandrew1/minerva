@@ -2,6 +2,7 @@ import { defineSchema, defineTable } from "convex/server";
 import { v, Validator } from "convex/values";
 import {
   ages as Ages,
+  availabilities as Availabilities,
   dietrestrictions as DietRestrictions,
   grades as Grades,
   majors as Majors,
@@ -34,6 +35,7 @@ export const countries = union(Countries);
 export const schools = union(Schools);
 export const ages = union(Ages);
 export const dietrestrictions = union(DietRestrictions);
+export const availabilities = v.array(union(Availabilities));
 
 export default defineSchema({
   participants: defineTable({
@@ -101,6 +103,7 @@ export default defineSchema({
     shirt: shirts,
     terms: v.boolean(),
     dietrestriction: dietrestrictions,
+    availabilities: availabilities,
     status: statuses,
     tenant: v.string(),
     workos: v.string(),

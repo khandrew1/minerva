@@ -6,6 +6,7 @@ import {
   majors,
   teams,
   affiliations,
+  availabilities,
   dietrestrictions,
 } from "../data/information";
 import { countries } from "@/data/countries";
@@ -22,6 +23,7 @@ export type Affiliation = (typeof affiliations)[number];
 export type Country = (typeof countries)[number];
 export type School = (typeof schools)[number];
 export type DietRestrictions = (typeof dietrestrictions)[number];
+export type Availability = (typeof availabilities)[number];
 
 export interface User {
   firstname: string;
@@ -63,6 +65,7 @@ export type Superadmin = User & {
 
 export type Volunteer = User & {
   _id: Id<"volunteers">;
+  availabilities: Availability[];
 };
 
 export type SuperUser = Participant | Judge | Superadmin | Volunteer;

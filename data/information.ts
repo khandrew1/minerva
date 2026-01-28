@@ -13,6 +13,16 @@ export const dietrestrictions = [
 
 export const affiliations = ["Professor", "Industry", "Student"] as const;
 
+export const availabilities = [
+  "Saturday Morning",
+  "Saturday Afternoon",
+  "Saturday Evening",
+  "Saturday Night",
+  "Sunday Morning",
+  "Sunday Afternoon",
+  "Sunday Evening",
+] as const;
+
 export const teams = [
   "Director",
   "Sponsorship",
