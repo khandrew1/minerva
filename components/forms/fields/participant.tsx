@@ -62,21 +62,21 @@ export const schema = z.object({
     .min(2, "Discord username must be at least 2 characters.")
     .max(32, "Discord username must be at most 32 characters."),
 
-  major: z.literal(majors, "Please select a valid major."),
+  major: z.enum(majors, "Please select a valid major."),
 
-  age: z.literal(ages, "Please select a valid age."),
+  age: z.enum(ages, "Please select a valid age."),
 
-  country: z.literal(countries, "Please select a valid country."),
+  country: z.enum(countries, "Please select a valid country."),
 
-  school: z.literal(schools, "Please select a valid school."),
+  school: z.enum(schools, "Please select a valid school."),
 
-  grade: z.literal(grades, "Please select a valid grade."),
+  grade: z.enum(grades, "Please select a valid grade."),
 
-  gender: z.literal(genders, "Please select a valid gender."),
+  gender: z.enum(genders, "Please select a valid gender."),
 
-  shirt: z.literal(shirts, "Please select a valid shirt."),
+  shirt: z.enum(shirts, "Please select a valid shirt."),
 
-  dietrestrictions: z.literal(
+  dietrestrictions: z.enum(
     dietrestrictions,
     "Please select a valid diet restriction.",
   ),
@@ -85,7 +85,7 @@ export const schema = z.object({
 
   mlh: z.boolean(),
 
-  status: z.literal(statuses),
+  status: z.enum(statuses),
 });
 
 export const fields = [

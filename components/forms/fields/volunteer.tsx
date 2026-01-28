@@ -50,22 +50,22 @@ export const schema = z.object({
     .min(2, "Discord username must be at least 2 characters.")
     .max(32, "Discord username must be at most 32 characters."),
 
-  gender: z.literal(genders, "Please select a valid gender."),
+  gender: z.enum(genders, "Please select a valid gender."),
 
-  shirt: z.literal(shirts, "Please select a valid shirt."),
+  shirt: z.enum(shirts, "Please select a valid shirt."),
 
-  dietrestrictions: z.literal(
+  dietrestrictions: z.enum(
     dietrestrictions,
     "Please select a valid diet restriction.",
   ),
 
   availabilities: z
-    .array(z.literal(availabilities))
+    .array(z.enum(availabilities))
     .min(1, "Please select at least one availability."),
 
   terms: z.literal(true, "You must accept the terms and conditions."),
 
-  status: z.literal(statuses),
+  status: z.enum(statuses),
 });
 
 export const fields = [

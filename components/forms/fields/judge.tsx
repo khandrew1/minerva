@@ -46,7 +46,7 @@ export const schema = z.object({
     .string()
     .regex(/^[+]?[\d\s().-]{7,20}$/, "Please enter a valid phone number."),
 
-  affiliation: z.literal(affiliations, "Please select a valid affiliation"),
+  affiliation: z.enum(affiliations, "Please select a valid affiliation"),
 
   title: z
     .string()
@@ -58,18 +58,18 @@ export const schema = z.object({
     .min(2, "Organization must be at least 2 characters.")
     .max(32, "Organization must be at most 32 characters."),
 
-  gender: z.literal(genders, "Please select a valid gender."),
+  gender: z.enum(genders, "Please select a valid gender."),
 
-  shirt: z.literal(shirts, "Please select a valid shirt size."),
+  shirt: z.enum(shirts, "Please select a valid shirt size."),
 
-  dietrestrictions: z.literal(
+  dietrestrictions: z.enum(
     dietrestrictions,
     "Please select a valid diet restriction.",
   ),
 
   terms: z.literal(true, "You must accept the terms and conditions."),
 
-  status: z.literal(statuses),
+  status: z.enum(statuses),
 });
 
 export const fields = [

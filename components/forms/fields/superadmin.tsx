@@ -60,28 +60,26 @@ export const schema = z.object({
     .min(2, "Discord username must be at least 2 characters.")
     .max(32, "Discord username must be at most 32 characters."),
 
-  dietrestrictions: z.literal(
+  dietrestrictions: z.enum(
     dietrestrictions,
     "Please select a valid diet restriction.",
   ),
 
-  major: z.literal(majors, "Please select a valid major."),
+  major: z.enum(majors, "Please select a valid major."),
 
-  age: z.literal(ages, "Please select a valid age."),
+  age: z.enum(ages, "Please select a valid age."),
 
-  grade: z.literal(grades, "Please select a valid grade."),
+  grade: z.enum(grades, "Please select a valid grade."),
 
-  team: z.literal(teams, "Please select a valid team."),
+  team: z.enum(teams, "Please select a valid team."),
 
-  gender: z.literal(genders, "Please select a valid gender."),
+  gender: z.enum(genders, "Please select a valid gender."),
 
-  shirt: z.literal(shirts, "Please select a valid shirt."),
+  shirt: z.enum(shirts, "Please select a valid shirt."),
 
   terms: z.literal(true, "You must accept the terms and conditions."),
 
-  status: z.literal(statuses),
-
-  authId: z.string(),
+  status: z.enum(statuses),
 });
 
 export const fields = [
