@@ -51,7 +51,7 @@ export const add = mutation({
       shirt: shirts,
       terms: v.boolean(),
       dietrestriction: dietrestrictions,
-      availabilities: availabilities,
+      availabilities: v.array(availabilities),
     }),
   },
   handler: async (ctx, { tenant, workos, user }) => {
@@ -91,7 +91,7 @@ export const update = mutation({
       shirt: shirts,
       terms: v.boolean(),
       dietrestriction: dietrestrictions,
-      availabilities: availabilities,
+      availabilities: v.array(availabilities),
     }),
   },
   handler: async (ctx, { id, updates }) => {

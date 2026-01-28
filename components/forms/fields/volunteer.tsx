@@ -389,7 +389,7 @@ export const defaultValues = {
   gender: "",
   shirt: "",
   dietrestrictions: "",
-  availabilities: [],
+  availabilities: ["Saturday Morning"],
   terms: false,
   status: "PENDING",
 };
