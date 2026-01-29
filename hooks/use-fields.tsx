@@ -61,6 +61,8 @@ export const useFields = () => {
             shirt: value.shirt as string,
             discord: value.discord as string,
             terms: Boolean(value.terms),
+            dietrestriction: value.dietrestriction as string,
+            availabilities: value.availabilities as string[],
           },
         });
 
@@ -106,6 +108,7 @@ export const useFields = () => {
             school: value.school as string,
             grade: value.grade as string,
             mlh_marketing: Boolean(value.mlh),
+            dietrestriction: value.dietrestriction as string,
           },
         });
 
@@ -147,6 +150,7 @@ export const useFields = () => {
             affiliation: value.affiliation as string,
             title: value.title as string,
             organization: value.organization as string,
+            dietrestriction: value.dietrestriction as string,
           },
         });
 
@@ -191,6 +195,7 @@ export const useFields = () => {
             grade: value.grade as string,
             team: value.team as string,
             authId: user!.id,
+            dietrestriction: value.dietrestriction as string,
           },
         });
 
