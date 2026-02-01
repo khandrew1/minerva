@@ -33,6 +33,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import { z } from "zod";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { schema as volunteerSchema } from "@/components/forms/fields/volunteer";
+import { availabilities } from "@/data/information";
 
 export const metadata = {
   title: "Volunteers",
@@ -95,6 +96,24 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
             <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Shirt Size</Label>
               <p>{item.shirt}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Availabilities</Label>
+              <div className="flex flex-wrap gap-1">
+                {item.availabilities?.map((availability) => (
+                  <Badge
+                    key={availability}
+                    variant="outline"
+                    className="px-1.5"
+                  >
+                    {availability}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Diet Restrictions</Label>
+              <p>{item.dietrestriction}</p>
             </div>
             <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Status</Label>
@@ -193,6 +212,28 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
     cell: ({ row }) => (
       <Badge variant="outline" className="text-muted-foreground px-1.5">
         {row.original.shirt}
+      </Badge>
+    ),
+  },
+  {
+    accessorKey: "availabilities",
+    header: () => <div>Availabilities</div>,
+    cell: ({ row }) => (
+      <div className="flex flex-wrap gap-1">
+        {row.original.availabilities?.map((availability) => (
+          <Badge key={availability} variant="outline" className="px-1.5">
+            {availability}
+          </Badge>
+        ))}
+      </div>
+    ),
+  },
+  {
+    accessorKey: "dietrestriction",
+    header: () => <div>Diet Restrictions</div>,
+    cell: ({ row }) => (
+      <Badge variant="outline" className="text-muted-foreground px-1.5">
+        {row.original.dietrestriction}
       </Badge>
     ),
   },
