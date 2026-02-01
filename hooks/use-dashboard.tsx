@@ -65,7 +65,9 @@ export const useDashboard = () => {
   const { tenant } = useTenant();
   const slug = dashboard;
 
-  const data = useQuery(QUERIES[slug], { tenant: tenant.name });
+  const data = useQuery(QUERIES[slug], {
+    tenant: tenant.name.toLocaleLowerCase(),
+  });
 
   const onDelete = useMutation(DELETE_MUTATIONS[slug]);
   const onDeleteMany = useMutation(DELETE_MANY_MUTATIONS[slug]);
