@@ -112,6 +112,10 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
               <p>{item.age}</p>
             </div>
             <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Diet Restriction</Label>
+              <p>{item.dietrestriction}</p>
+            </div>
+            <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Status</Label>
               <Select defaultValue={item.status || "PENDING"}>
                 <SelectTrigger className="w-full">
@@ -226,6 +230,15 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
     cell: ({ row }) => (
       <Badge variant="outline" className="text-muted-foreground px-1.5">
         {row.original.shirt}
+      </Badge>
+    ),
+  },
+  {
+    accessorKey: "dietrestriction",
+    header: () => <div>Diet Restriction</div>,
+    cell: ({ row }) => (
+      <Badge variant="outline" className="text-muted-foreground px-1.5">
+        {row.original.dietrestriction}
       </Badge>
     ),
   },
