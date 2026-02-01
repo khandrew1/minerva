@@ -81,6 +81,8 @@ export const schema = z.object({
     "Please select a valid diet restriction.",
   ),
 
+  resume: z.file().max(250_000).optional(),
+
   terms: z.literal(true, "You must accept the terms and conditions."),
 
   mlh: z.boolean(),
@@ -475,6 +477,43 @@ export const fields = [
     },
   },
   {
+    name: "resume",
+    children: (field: any) => {
+      const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+
+      const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const selectedFile = e.target.files?.[0];
+        field.handleChange(selectedFile || null);
+      };
+
+      return (
+        <Field data-invalid={isInvalid}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
+            Resume (Optional)
+          </FieldLabel>
+          <div className="flex items-center gap-4">
+            {!field.state.value && (
+              <Input
+                type="file"
+                accept=".pdf"
+                onChange={handleFileChange}
+                className="text-primary"
+                id={field.name}
+                name={field.name}
+              />
+            )}
+            {field.state.value && (
+              <span className="text-sm text-muted-foreground">
+                {(field.state.value as File).name}
+              </span>
+            )}
+          </div>
+          {isInvalid && <FieldError errors={field.state.meta.errors} />}
+        </Field>
+      );
+    },
+  },
+  {
     name: "terms",
     children: (field: any) => {
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
@@ -576,5 +615,6 @@ export const defaultValues = {
   dietrestrictions: "",
   terms: false,
   mlh: false,
+  resume: null,
   status: "PENDING",
 };
