@@ -133,6 +133,31 @@ export const fields = [
     },
   },
   {
+    name: "email",
+    children: (field: any) => {
+      const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+      return (
+        <Field data-invalid={isInvalid}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
+            Email Address<span className="text-red-500">*</span>
+          </FieldLabel>
+          <Input
+            className="text-primary"
+            id={field.name}
+            name={field.name}
+            value={field.state.value}
+            onBlur={field.handleBlur}
+            onChange={(e) => field.handleChange(e.target.value)}
+            aria-invalid={isInvalid}
+            placeholder="john.doe@gmail.com"
+            autoComplete="off"
+          />
+          {isInvalid && <FieldError errors={field.state.meta.errors} />}
+        </Field>
+      );
+    },
+  },
+  {
     name: "telephone",
     children: (field: any) => {
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
