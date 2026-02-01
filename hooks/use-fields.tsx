@@ -11,6 +11,7 @@ import * as volunteer from "@/components/forms/fields/volunteer";
 import * as Posthog from "@/lib/posthog";
 import { useSendEmail } from "./use-send-email";
 import { useTenant } from "./use-tenant";
+import { uploadFile } from "../lib/storage";
 
 export type slugs = "participant" | "judge" | "superadmin" | "volunteer";
 
@@ -91,6 +92,15 @@ export const useFields = () => {
       }
 
       case "participant": {
+        let url = "";
+        if (value.resume) {
+          const file = value.resume as File;
+          url = await uploadFile(
+            `${tenant}/participants/resumes/${user!.id}.pdf`,
+            file,
+          );
+        }
+
         const result = await add({
           tenant,
           workos: user!.id,
@@ -109,6 +119,7 @@ export const useFields = () => {
             grade: value.grade as string,
             mlh_marketing: Boolean(value.mlh),
             dietrestriction: value.dietrestriction as string,
+            resume: url,
           },
         });
 
@@ -137,6 +148,10 @@ export const useFields = () => {
       }
 
       case "judge": {
+        let url = "";
+        const file = value.picture as File;
+        url = await uploadFile(`${tenant}/judges/pictures/${user!.id}`, file);
+
         const result = await add({
           tenant,
           workos: user!.id,
@@ -151,6 +166,7 @@ export const useFields = () => {
             title: value.title as string,
             organization: value.organization as string,
             dietrestriction: value.dietrestriction as string,
+            picture: url,
           },
         });
 
