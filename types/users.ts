@@ -44,7 +44,7 @@ export type Participant = User & {
   school: School;
   grade: Grade;
   mlh_marketing: boolean;
-  resume: string;
+  resume?: string;
 };
 
 export type Judge = User & {

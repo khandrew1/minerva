@@ -483,7 +483,7 @@ export const fields = [
 
       const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const selectedFile = e.target.files?.[0];
-        field.handleChange(selectedFile || null);
+        field.handleChange(selectedFile);
       };
 
       return (
@@ -615,6 +615,5 @@ export const defaultValues = {
   dietrestriction: "",
   terms: false,
   mlh: false,
-  resume: null,
   status: "PENDING",
 };

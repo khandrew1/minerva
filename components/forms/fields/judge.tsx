@@ -446,7 +446,6 @@ export const defaultValues = {
   gender: "",
   shirt: "",
   dietrestriction: "",
-  profilePicture: null,
   terms: false,
   status: "PENDING",
 };

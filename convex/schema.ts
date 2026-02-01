@@ -53,7 +53,7 @@ export default defineSchema({
     grade: grades,
     mlh_marketing: v.boolean(),
     dietrestriction: dietrestrictions,
-    resume: v.string(),
+    resume: v.optional(v.string()),
     status: statuses,
     tenant: v.string(),
     workos: v.string(),
