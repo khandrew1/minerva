@@ -101,6 +101,32 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
               <p>{item.grade}</p>
             </div>
             <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Major</Label>
+              <p>{item.major}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Country</Label>
+              <p>{item.country}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">School</Label>
+              <p>{item.school}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">MLH Marketing</Label>
+              <p>{item.mlh ? "Yes" : "No"}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">
+                Dietary Restrictions
+              </Label>
+              <p>{item.dietrestriction || "None"}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Resume</Label>
+              <p>{(item.resume as unknown as string) ?? "Not Uploaded"}</p>
+            </div>
+            <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Age</Label>
               <p>{item.age}</p>
             </div>
