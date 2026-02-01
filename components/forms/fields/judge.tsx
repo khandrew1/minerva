@@ -67,6 +67,8 @@ export const schema = z.object({
     "Please select a valid diet restriction.",
   ),
 
+  picture: z.file().max(250_000),
+
   terms: z.literal(true, "You must accept the terms and conditions."),
 
   status: z.enum(statuses),
@@ -343,6 +345,43 @@ export const fields = [
     },
   },
   {
+    name: "picture",
+    children: (field: any) => {
+      const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+
+      const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const selectedFile = e.target.files?.[0];
+        field.handleChange(selectedFile || null);
+      };
+
+      return (
+        <Field data-invalid={isInvalid}>
+          <FieldLabel htmlFor={field.name} className="text-primary">
+            Profile Picture
+          </FieldLabel>
+          <div className="flex items-center gap-4">
+            {!field.state.value && (
+              <Input
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                className="text-primary"
+                id={field.name}
+                name={field.name}
+              />
+            )}
+            {field.state.value && (
+              <span className="text-sm text-muted-foreground">
+                {(field.state.value as File).name}
+              </span>
+            )}
+          </div>
+          {isInvalid && <FieldError errors={field.state.meta.errors} />}
+        </Field>
+      );
+    },
+  },
+  {
     name: "terms",
     children: (field: any) => {
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
@@ -407,6 +446,7 @@ export const defaultValues = {
   gender: "",
   shirt: "",
   dietrestrictions: "",
+  profilePicture: null,
   terms: false,
   status: "PENDING",
 };
