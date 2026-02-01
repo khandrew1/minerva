@@ -60,7 +60,7 @@ export const schema = z.object({
     .min(2, "Discord username must be at least 2 characters.")
     .max(32, "Discord username must be at most 32 characters."),
 
-  dietrestrictions: z.enum(
+  dietrestriction: z.enum(
     dietrestrictions,
     "Please select a valid diet restriction.",
   ),
@@ -375,7 +375,7 @@ export const fields = [
     },
   },
   {
-    name: "dietrestrictions",
+    name: "dietrestriction",
     children: (field: any) => {
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
@@ -470,7 +470,7 @@ export const defaultValues = {
   team: "",
   gender: "",
   shirt: "",
-  dietrestrictions: "",
+  dietrestriction: "",
   terms: false,
   status: "PENDING",
 };

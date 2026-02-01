@@ -5,9 +5,9 @@ export const dietrestrictions = [
   "Kosher",
   "Vegetarian",
   "Vegan",
-  "Gluten-free",
-  "Dairy-free",
-  "Nut-free",
+  "Gluten-Free",
+  "Dairy-Free",
+  "Nut-Free",
   "None",
 ] as const;
 

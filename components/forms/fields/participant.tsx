@@ -76,7 +76,7 @@ export const schema = z.object({
 
   shirt: z.enum(shirts, "Please select a valid shirt."),
 
-  dietrestrictions: z.enum(
+  dietrestriction: z.enum(
     dietrestrictions,
     "Please select a valid diet restriction.",
   ),
@@ -447,7 +447,7 @@ export const fields = [
     },
   },
   {
-    name: "dietrestrictions",
+    name: "dietrestriction",
     children: (field: any) => {
       const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
       return (
@@ -612,7 +612,7 @@ export const defaultValues = {
   grade: "",
   gender: "",
   shirt: "",
-  dietrestrictions: "",
+  dietrestriction: "",
   terms: false,
   mlh: false,
   resume: null,
