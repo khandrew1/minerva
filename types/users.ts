@@ -44,6 +44,7 @@ export type Participant = User & {
   school: School;
   grade: Grade;
   mlh_marketing: boolean;
+  resume: string;
 };
 
 export type Judge = User & {
@@ -51,6 +52,7 @@ export type Judge = User & {
   affiliation: Affiliation;
   title: string;
   organization: string;
+  picture: string;
 };
 
 export type Superadmin = User & {

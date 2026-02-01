@@ -52,6 +52,7 @@ export const add = mutation({
       title: v.string(),
       organization: v.string(),
       dietrestriction: dietrestrictions,
+      picture: v.string(),
     }),
   },
   handler: async (ctx, { tenant, workos, user }) => {
@@ -66,6 +67,7 @@ export const add = mutation({
       title: user.title,
       organization: user.organization,
       dietrestriction: user.dietrestriction,
+      picture: user.picture,
       status: "PENDING",
       tenant: tenant,
       workos: workos,
@@ -92,6 +94,7 @@ export const update = mutation({
       title: v.string(),
       organization: v.string(),
       dietrestriction: dietrestrictions,
+      picture: v.string(),
     }),
   },
   handler: async (ctx, { id, updates }) => {

@@ -65,6 +65,7 @@ export const add = mutation({
       grade: grades,
       mlh_marketing: v.boolean(),
       dietrestriction: dietrestrictions,
+      resume: v.string(),
     }),
   },
   handler: async (ctx, { tenant, workos, user }) => {
@@ -83,6 +84,7 @@ export const add = mutation({
       grade: user.grade,
       mlh_marketing: user.mlh_marketing,
       dietrestriction: user.dietrestriction,
+      resume: user.resume,
       status: "PENDING",
       tenant: tenant,
       workos: workos,
@@ -113,6 +115,7 @@ export const update = mutation({
       grade: grades,
       mlh_marketing: v.boolean(),
       dietrestriction: dietrestrictions,
+      resume: v.string(),
     }),
   },
   handler: async (ctx, { id, updates }) => {
