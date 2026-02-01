@@ -357,7 +357,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Profile Picture
+            Profile Picture<span className="text-red-500">*</span>
           </FieldLabel>
           <div className="flex items-center gap-4">
             {!field.state.value && (
