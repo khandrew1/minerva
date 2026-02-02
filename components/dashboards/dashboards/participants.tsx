@@ -197,9 +197,9 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
     header: "Email",
     cell: ({ row }) => (
       <div className="w-32">
-        <Badge variant="outline" className="text-muted-foreground px-1.5">
+        <Label className="text-muted-foreground px-1.5">
           {row.original.email}
-        </Badge>
+        </Label>
       </div>
     ),
   },
@@ -207,18 +207,18 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
     accessorKey: "discord",
     header: "Discord",
     cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
+      <Label className="text-muted-foreground px-1.5">
         {row.original.discord}
-      </Badge>
+      </Label>
     ),
   },
   {
     accessorKey: "shirt",
     header: () => <div>Shirt</div>,
     cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
+      <Label className="text-muted-foreground px-1.5">
         {row.original.shirt}
-      </Badge>
+      </Label>
     ),
   },
   {

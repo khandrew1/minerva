@@ -182,9 +182,9 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
     header: "Email",
     cell: ({ row }) => (
       <div className="w-32">
-        <Badge variant="outline" className="text-muted-foreground px-1.5">
+        <Label className="text-muted-foreground px-1.5">
           {row.original.email}
-        </Badge>
+        </Label>
       </div>
     ),
   },
@@ -192,54 +192,54 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
     accessorKey: "telephone",
     header: "Phone",
     cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
+      <Label className="text-muted-foreground px-1.5">
         {row.original.telephone}
-      </Badge>
+      </Label>
     ),
   },
   {
     accessorKey: "discord",
     header: "Discord",
     cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
+      <Label className="text-muted-foreground px-1.5">
         {row.original.discord}
-      </Badge>
+      </Label>
     ),
   },
   {
     accessorKey: "major",
     header: () => <div>Major</div>,
     cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
+      <Label className="text-muted-foreground px-1.5">
         {row.original.major}
-      </Badge>
+      </Label>
     ),
   },
   {
     accessorKey: "team",
     header: () => <div>Team</div>,
     cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
+      <Label className="text-muted-foreground px-1.5">
         {row.original.team}
-      </Badge>
+      </Label>
     ),
   },
   {
     accessorKey: "shirt",
     header: () => <div>Shirt</div>,
     cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
+      <Label className="text-muted-foreground px-1.5">
         {row.original.shirt}
-      </Badge>
+      </Label>
     ),
   },
   {
     accessorKey: "dietrestriction",
     header: () => <div>Diet Restriction</div>,
     cell: ({ row }) => (
-      <Badge variant="outline" className="text-muted-foreground px-1.5">
+      <Label className="text-muted-foreground px-1.5">
         {row.original.dietrestriction}
-      </Badge>
+      </Label>
     ),
   },
   {
