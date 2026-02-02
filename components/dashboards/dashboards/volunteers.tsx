@@ -33,6 +33,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import { z } from "zod";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { schema as volunteerSchema } from "@/components/forms/fields/volunteer";
+import { Sun, Moon, CloudSun, Sunset } from "lucide-react";
 import { availabilities } from "@/data/information";
 
 export const metadata = {
@@ -40,6 +41,83 @@ export const metadata = {
 };
 
 export const schema = volunteerSchema;
+
+const getAvailabilityIcon = (availability: string) => {
+  const time = availability.split(" ")[1]?.toLowerCase();
+
+  switch (time) {
+    case "morning":
+      return CloudSun;
+    case "afternoon":
+      return Sun;
+    case "evening":
+      return Sunset;
+    case "night":
+      return Moon;
+    default:
+      return Sun;
+  }
+};
+
+const AvailabilityIcon = ({
+  availability,
+  isAvailable = true,
+}: {
+  availability: string;
+  isAvailable: boolean;
+}) => {
+  const Icon = getAvailabilityIcon(availability) as React.ComponentType<{
+    className: string;
+  }>;
+
+  return (
+    <div
+      className={`flex items-center justify-center p-1 rounded ${isAvailable ? "text-primary" : "text-gray-300"}`}
+    >
+      <Icon className="h-4 w-4" />
+    </div>
+  );
+};
+
+const AllAvailabilities = ({ selected }: { selected: string[] }) => {
+  const saturday = availabilities.filter((a) => a.startsWith("Saturday"));
+  const sunday = availabilities.filter((a) => a.startsWith("Sunday"));
+
+  const isAvailable = (availability: string) => selected.includes(availability);
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center gap-2">
+        <span className="text-sm font-medium text-muted-foreground">
+          Saturday
+        </span>
+        <div className="flex flex-wrap gap-1">
+          {saturday.map((availability) => (
+            <AvailabilityIcon
+              key={availability}
+              availability={availability}
+              isAvailable={isAvailable(availability)}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="text-sm font-medium text-muted-foreground">
+          Sunday
+        </span>
+        <div className="flex flex-wrap gap-1">
+          {sunday.map((availability) => (
+            <AvailabilityIcon
+              key={availability}
+              availability={availability}
+              isAvailable={isAvailable(availability)}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
   const isMobile = useIsMobile();
@@ -99,17 +177,7 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
             </div>
             <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Availabilities</Label>
-              <div className="flex flex-wrap gap-1">
-                {item.availabilities?.map((availability) => (
-                  <Badge
-                    key={availability}
-                    variant="outline"
-                    className="px-1.5"
-                  >
-                    {availability}
-                  </Badge>
-                ))}
-              </div>
+              <AllAvailabilities selectedAvailabilities={item.availabilities} />
             </div>
             <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Diet Restrictions</Label>
@@ -219,13 +287,7 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
     accessorKey: "availabilities",
     header: () => <div>Availabilities</div>,
     cell: ({ row }) => (
-      <div className="flex flex-wrap gap-1">
-        {row.original.availabilities?.map((availability) => (
-          <Badge key={availability} variant="outline" className="px-1.5">
-            {availability}
-          </Badge>
-        ))}
-      </div>
+      <AllAvailabilities selectedAvailabilities={row.original.availabilities} />
     ),
   },
   {
