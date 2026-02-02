@@ -104,6 +104,14 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
               <p>{item.organization}</p>
             </div>
             <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Diet Restriction</Label>
+              <p>{item.dietrestriction}</p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label className="text-muted-foreground">Picture</Label>
+              <p>{item.picture as unknown as string}</p>
+            </div>
+            <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Status</Label>
               <Select defaultValue={item.status || "PENDING"}>
                 <SelectTrigger className="w-full">
