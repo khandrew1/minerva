@@ -101,6 +101,19 @@ export const DataTable = ({ dashboard }: any) => {
     },
   });
 
+  const getRowBackgroundColor = (status: string) => {
+    switch (status) {
+      case "ACCEPTANCE":
+        return "bg-green-200";
+      case "PENDING":
+        return "bg-yellow-200";
+      case "REJECTION":
+        return "bg-red-200";
+      default:
+        return "";
+    }
+  };
+
   return (
     <Tabs
       defaultValue="outline"
@@ -252,7 +265,7 @@ export const DataTable = ({ dashboard }: any) => {
                   <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() && "selected"}
-                    className="relative z-0 data-[dragging=true]:z-10 data-[dragging=true]:opacity-80"
+                    className={`relative z-0 data-[dragging=true]:z-10 data-[dragging=true]:opacity-80 ${getRowBackgroundColor(row.original.status)}`}
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id}>
