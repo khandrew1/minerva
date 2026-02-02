@@ -177,7 +177,7 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
             </div>
             <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Availabilities</Label>
-              <AllAvailabilities selectedAvailabilities={item.availabilities} />
+              <AllAvailabilities selected={item.availabilities} />
             </div>
             <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Diet Restrictions</Label>
@@ -287,7 +287,7 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
     accessorKey: "availabilities",
     header: () => <div>Availabilities</div>,
     cell: ({ row }) => (
-      <AllAvailabilities selectedAvailabilities={row.original.availabilities} />
+      <AllAvailabilities selected={row.original.availabilities} />
     ),
   },
   {
