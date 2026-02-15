@@ -7,12 +7,9 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
 import * as z from "zod";
 import {
   ages,
@@ -216,26 +213,20 @@ export const fields = [
           <FieldLabel htmlFor={field.name} className="text-primary">
             Major<span className="text-red-500">*</span>
           </FieldLabel>
-          <Select
+          <NativeSelect
+            aria-invalid={isInvalid}
+            className="min-w-30"
             name={field.name}
             value={field.state.value}
-            onValueChange={field.handleChange}
+            onChange={(e) => field.handleChange(e.target.value)}
           >
-            <SelectTrigger
-              id="form-tanstack-select-language"
-              aria-invalid={isInvalid}
-              className="min-w-30"
-            >
-              <SelectValue placeholder="Select" />
-            </SelectTrigger>
-            <SelectContent position="item-aligned">
-              {majors.map((major) => (
-                <SelectItem key={major} value={major}>
-                  {major}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            <NativeSelectOption value="">Select</NativeSelectOption>
+            {majors.map((major) => (
+              <NativeSelectOption key={major} value={major}>
+                {major}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
         </Field>
       );
@@ -250,26 +241,20 @@ export const fields = [
           <FieldLabel htmlFor={field.name} className="text-primary">
             Age<span className="text-red-500">*</span>
           </FieldLabel>
-          <Select
+          <NativeSelect
+            aria-invalid={isInvalid}
+            className="min-w-30"
             name={field.name}
             value={field.state.value}
-            onValueChange={field.handleChange}
+            onChange={(e) => field.handleChange(e.target.value)}
           >
-            <SelectTrigger
-              id="form-tanstack-select-language"
-              aria-invalid={isInvalid}
-              className="min-w-30"
-            >
-              <SelectValue placeholder="Select" />
-            </SelectTrigger>
-            <SelectContent position="item-aligned">
-              {ages.map((age, index) => (
-                <SelectItem key={index} value={age}>
-                  {age}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            <NativeSelectOption value="">Select</NativeSelectOption>
+            {ages.map((age) => (
+              <NativeSelectOption key={age} value={age}>
+                {age}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
         </Field>
       );
@@ -284,26 +269,20 @@ export const fields = [
           <FieldLabel htmlFor={field.name} className="text-primary">
             Grade<span className="text-red-500">*</span>
           </FieldLabel>
-          <Select
+          <NativeSelect
+            aria-invalid={isInvalid}
+            className="min-w-30"
             name={field.name}
             value={field.state.value}
-            onValueChange={field.handleChange}
+            onChange={(e) => field.handleChange(e.target.value)}
           >
-            <SelectTrigger
-              id="form-tanstack-select-language"
-              aria-invalid={isInvalid}
-              className="min-w-30"
-            >
-              <SelectValue placeholder="Select" />
-            </SelectTrigger>
-            <SelectContent position="item-aligned">
-              {grades.map((grade) => (
-                <SelectItem key={grade} value={grade}>
-                  {grade}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            <NativeSelectOption value="">Select</NativeSelectOption>
+            {grades.map((grade) => (
+              <NativeSelectOption key={grade} value={grade}>
+                {grade}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
         </Field>
       );

@@ -47,17 +47,7 @@ export const grades = [
 
 export const genders = ["Female", "Male", "Nonbinary", "Other"] as const;
 
-export const ages = [
-  "<16",
-  "16",
-  "17",
-  "18",
-  "19",
-  "20",
-  "21",
-  "22",
-  "23+",
-] as const;
+export const ages = ["18", "19", "20", "21", "22", "23+"] as const;
 
 export const majors = [
   "Accounting",
