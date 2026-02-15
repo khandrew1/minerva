@@ -18,7 +18,8 @@ const Fields = () => {
     },
     onSubmit: async ({ value }) => {
       toast.success(
-        `Thank you for applying. You will receive a confirmation email shortly at ${value.email}`,
+        // `Thank you for applying. You will receive a confirmation email shortly at ${value.email}`,
+        `Thank you for applying. We will send you an application update shortly!`,
       );
       onSubmit(value);
     },

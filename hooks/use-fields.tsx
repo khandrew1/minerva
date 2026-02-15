@@ -9,7 +9,7 @@ import * as judge from "@/components/forms/fields/judge";
 import * as superadmin from "@/components/forms/fields/superadmin";
 import * as volunteer from "@/components/forms/fields/volunteer";
 import * as Posthog from "@/lib/posthog";
-import { useSendEmail } from "./use-send-email";
+// import { useSendEmail } from "./use-send-email";
 import { useTenant } from "./use-tenant";
 import { uploadFile } from "../lib/storage";
 
@@ -40,7 +40,7 @@ export const useFields = () => {
   } = useTenant();
 
   const add = useMutation(MUTATIONS[slug]);
-  const sendEmail = useSendEmail();
+  // const sendEmail = useSendEmail();
 
   const onSubmit = async (value: Record<string, unknown>) => {
     const email = value.email as string;
@@ -69,12 +69,12 @@ export const useFields = () => {
 
         if (result.user) {
           Posthog.pending("volunteer", result.user, tenant);
-          await sendEmail.mutateAsync({
-            role: "volunteer",
-            type: "CONFIRMATION",
-            user: result.user,
-            tenant,
-          });
+          // await sendEmail.mutateAsync({
+          //   role: "volunteer",
+          //   type: "CONFIRMATION",
+          //   user: result.user,
+          //   tenant,
+          // });
 
           Posthog.email(
             result.user.email,
@@ -125,12 +125,12 @@ export const useFields = () => {
 
         if (result.user) {
           Posthog.pending("participant", result.user, tenant);
-          await sendEmail.mutateAsync({
-            role: "participant",
-            type: "CONFIRMATION",
-            user: result.user,
-            tenant,
-          });
+          // await sendEmail.mutateAsync({
+          //   role: "participant",
+          //   type: "CONFIRMATION",
+          //   user: result.user,
+          //   tenant,
+          // });
 
           Posthog.email(
             result.user.email,
@@ -172,12 +172,12 @@ export const useFields = () => {
 
         if (result.user) {
           Posthog.pending("judge", result.user, tenant);
-          await sendEmail.mutateAsync({
-            role: "judge",
-            type: "CONFIRMATION",
-            user: result.user,
-            tenant,
-          });
+          // await sendEmail.mutateAsync({
+          //   role: "judge",
+          //   type: "CONFIRMATION",
+          //   user: result.user,
+          //   tenant,
+          // });
 
           Posthog.email(
             result.user.email,
@@ -217,12 +217,12 @@ export const useFields = () => {
 
         if (result.user) {
           Posthog.pending("superadmin", result.user, tenant);
-          await sendEmail.mutateAsync({
-            role: "superadmin",
-            type: "CONFIRMATION",
-            user: result.user,
-            tenant,
-          });
+          // await sendEmail.mutateAsync({
+          //   role: "superadmin",
+          //   type: "CONFIRMATION",
+          //   user: result.user,
+          //   tenant,
+          // });
 
           Posthog.email(
             result.user.email,

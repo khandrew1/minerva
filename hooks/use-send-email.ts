@@ -14,14 +14,13 @@ interface SendEmailPayload {
 export const useSendEmail = () => {
   return useMutation({
     mutationFn: async (payload: SendEmailPayload) => {
-      const response = await fetch("/api/email", {
+      const response = await fetch("/api/email/send", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
       });
-
       return response.json();
     },
   });

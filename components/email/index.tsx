@@ -1,19 +1,35 @@
-import { type EmailPayload } from "@/types/email";
-import Acceptance from "@/emails/acceptance";
-import Confirmation from "@/emails/confirmation";
-import Rejection from "@/emails/rejection";
+// import { type EmailPayload } from "@/types/email";
+// import Acceptance from "@/components/email/acceptance";
+// import Confirmation from "@/components/email/confirmation";
+// import Rejection from "@/components/email/rejection";
+// import Test from "./test";
 
-const Email = ({ type, name, position, preview }: EmailPayload) => {
-  switch (type) {
-    case "CONFIRMATION":
-      return <Confirmation name={name} position={position} preview={preview} />;
-    case "ACCEPTANCE":
-      return <Acceptance name={name} position={position} preview={preview} />;
-    case "REJECTION":
-      return <Rejection name={name} position={position} preview={preview} />;
-    default:
-      return null;
-  }
+// export type EmailPayload = {
+//   name: string;
+//   position: string;
+//   preview: string;
+//   type: "CONFIRMATION" | "ACCEPTANCE" | "REJECTION";
+// };
+import * as React from "react";
+
+export const Accept = () => {
+  return <div>hello world</div>;
 };
 
-export default Email;
+// const Email = ({ type, name, position, preview }: EmailPayload) => {
+//   return <Test />;
+
+// if (type === "CONFIRMATION") {
+//   return <Confirmation name={name} position={position} preview={preview} />;
+// }
+
+// if (type === "ACCEPTANCE") {
+//   return <Acceptance name={name} position={position} preview={preview} />;
+// }
+
+// if (type === "REJECTION") {
+//   return <Rejection name={name} position={position} preview={preview} />;
+// }
+// };
+
+// export default Email;
