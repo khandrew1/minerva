@@ -47,7 +47,7 @@ export function AvatarProfile() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="rounded-full focus:outline-none ">
+        <button className="rounded-full focus:outline-none transition-transform duration-200 hover:scale-110 cursor-pointer">
           <Avatar>
             <AvatarImage src={user.profilePictureUrl!} alt={user.email} />
             <AvatarFallback>{getInitials()}</AvatarFallback>
