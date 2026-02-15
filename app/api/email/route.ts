@@ -54,3 +54,5 @@
 //     return Response.json({ error }, { status: 500 });
 //   }
 // };
+
+export const POST = () => {};
