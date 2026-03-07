@@ -7,7 +7,6 @@ import {
   IconFileAi,
   IconFileDescription,
   IconFileWord,
-  IconInnerShadowTop,
   IconListDetails,
   IconReport,
 } from "@tabler/icons-react";
@@ -23,8 +22,6 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import Link from "next/link";
 
@@ -38,6 +35,11 @@ const data = {
     {
       title: "Judges",
       url: "/dashboards/judges",
+      icon: IconListDetails,
+    },
+    {
+      title: "Speakers",
+      url: "/dashboards/speakers",
       icon: IconListDetails,
     },
     {

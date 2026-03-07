@@ -10,6 +10,7 @@
 
 import type * as judges from "../judges.js";
 import type * as participants from "../participants.js";
+import type * as speakers from "../speakers.js";
 import type * as superadmins from "../superadmins.js";
 import type * as volunteers from "../volunteers.js";
 
@@ -22,6 +23,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   judges: typeof judges;
   participants: typeof participants;
+  speakers: typeof speakers;
   superadmins: typeof superadmins;
   volunteers: typeof volunteers;
 }>;

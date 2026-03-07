@@ -6,6 +6,7 @@ import { api } from "@/convex/_generated/api";
 import { useAuth } from "@workos-inc/authkit-nextjs/components";
 import * as participant from "@/components/forms/fields/participant";
 import * as judge from "@/components/forms/fields/judge";
+import * as speaker from "@/components/forms/fields/speaker";
 import * as superadmin from "@/components/forms/fields/superadmin";
 import * as volunteer from "@/components/forms/fields/volunteer";
 import * as Posthog from "@/lib/posthog";
@@ -13,11 +14,17 @@ import * as Posthog from "@/lib/posthog";
 import { useTenant } from "./use-tenant";
 import { uploadFile } from "../lib/storage";
 
-export type slugs = "participant" | "judge" | "superadmin" | "volunteer";
+export type slugs =
+  | "participant"
+  | "judge"
+  | "speaker"
+  | "superadmin"
+  | "volunteer";
 
 const FIELDS = {
   participant,
   judge,
+  speaker,
   superadmin,
   volunteer,
 } as const;
@@ -25,6 +32,7 @@ const FIELDS = {
 const MUTATIONS = {
   participant: api.participants.add,
   judge: api.judges.add,
+  speaker: api.speakers.add,
   superadmin: api.superadmins.add,
   volunteer: api.volunteers.add,
 } as const;
@@ -184,6 +192,53 @@ export const useFields = () => {
             {
               name: result.user.firstname + result.user.lastname,
               position: "judge",
+              type: "CONFIRMATION",
+              preview: "Thank you for applying.",
+            },
+            tenant,
+          );
+        }
+
+        return result;
+      }
+
+      case "speaker": {
+        let url = "";
+        const file = value.picture as File;
+        url = await uploadFile(`${tenant}/speakers/pictures/${user!.id}`, file);
+
+        const result = await add({
+          tenant,
+          workos: user!.id,
+          user: {
+            firstname: firstname,
+            lastname: lastname,
+            email: email,
+            telephone: value.telephone as string,
+            gender: value.gender as string,
+            shirt: value.shirt as string,
+            affiliation: value.affiliation as string,
+            title: value.title as string,
+            organization: value.organization as string,
+            dietrestriction: value.dietrestriction as string,
+            picture: url,
+          },
+        });
+
+        if (result.user) {
+          Posthog.pending("speaker", result.user, tenant);
+          // await sendEmail.mutateAsync({
+          //   role: "speaker",
+          //   type: "CONFIRMATION",
+          //   user: result.user,
+          //   tenant,
+          // });
+
+          Posthog.email(
+            result.user.email,
+            {
+              name: result.user.firstname + result.user.lastname,
+              position: "speaker",
               type: "CONFIRMATION",
               preview: "Thank you for applying.",
             },

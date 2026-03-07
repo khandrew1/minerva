@@ -14,6 +14,7 @@ import { useTenant } from "@/hooks/use-tenant";
 const GET_STATUSES = {
   participant: api.participants.getstatus,
   judge: api.judges.getstatus,
+  speaker: api.speakers.getstatus,
   superadmin: api.superadmins.getstatus,
   volunteer: api.volunteers.getstatus,
 } as const;

@@ -4,6 +4,7 @@ import designverse from "@/tenants/designverse/designverse.json";
 import { useParams } from "next/navigation";
 import ParticiantHeader from "@/tenants/designverse/descriptions/participants.mdx";
 import JudgeHeader from "@/tenants/designverse/descriptions/judges.mdx";
+import SpeakerHeader from "@/tenants/designverse/descriptions/speakers.mdx";
 import SuperadminHeader from "@/tenants/designverse/descriptions/superadmins.mdx";
 import VolunteerHeader from "@/tenants/designverse/descriptions/volunteers.mdx";
 
@@ -21,6 +22,7 @@ export const useTenant = () => {
     designverse: {
       participant: ParticiantHeader,
       judge: JudgeHeader,
+      speaker: SpeakerHeader,
       superadmin: SuperadminHeader,
       volunteer: VolunteerHeader,
     },

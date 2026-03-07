@@ -1,7 +1,7 @@
 import { type EmailPayload } from "@/types/email";
 import posthog from "posthog-js";
 
-type Role = "judge" | "participant" | "superadmin" | "volunteer";
+type Role = "judge" | "participant" | "speaker" | "superadmin" | "volunteer";
 
 type PosthogUser = {
   email: string;

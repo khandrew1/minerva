@@ -76,6 +76,23 @@ export default defineSchema({
     workos: v.string(),
   }),
 
+  speakers: defineTable({
+    firstname: v.string(),
+    lastname: v.string(),
+    email: v.string(),
+    telephone: v.string(),
+    gender: genders,
+    shirt: shirts,
+    affiliation: affiliations,
+    title: v.string(),
+    organization: v.string(),
+    dietrestriction: dietrestrictions,
+    picture: v.string(),
+    status: statuses,
+    tenant: v.string(),
+    workos: v.string(),
+  }),
+
   superadmins: defineTable({
     firstname: v.string(),
     lastname: v.string(),
