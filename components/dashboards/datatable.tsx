@@ -6,6 +6,7 @@ import {
   IconChevronRight,
   IconChevronsLeft,
   IconChevronsRight,
+  IconCopy,
   IconLayoutColumns,
   IconTrash,
 } from "@tabler/icons-react";
@@ -48,6 +49,7 @@ import {
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
 import { SuperUser } from "@/types/users";
+import { toast } from "sonner";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const DataTable = ({ dashboard }: any) => {
@@ -171,6 +173,21 @@ export const DataTable = ({ dashboard }: any) => {
           </SelectContent>
         </Select>
         <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              const rows = table.getFilteredRowModel().rows;
+              const emails = rows.map((row) => row.original.email);
+              const csv = emails.join(",");
+              navigator.clipboard.writeText(csv);
+              toast.success(`Copied ${emails.length} emails to clipboard`);
+            }}
+          >
+            <IconCopy />
+            <span className="hidden lg:inline ml-1">Copy Emails</span>
+          </Button>
+
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
