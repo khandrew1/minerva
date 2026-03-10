@@ -30,7 +30,8 @@ import { z } from "zod";
 import { useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { schema as judgeSchema } from "@/components/forms/fields/judge";
-import { statuses } from "@/data/status";
+import { statuses, variants } from "@/data/status";
+import { Badge } from "@/components/ui/badge";
 
 export const metadata = {
   title: "Judges",
@@ -209,6 +210,14 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
         {row.original.shirt}
       </Label>
     ),
+  },
+  {
+    accessorKey: "status",
+    header: "Status",
+    cell: ({ row }) => {
+      const status = row.original.status;
+      return <Badge className={variants[status]}>{status}</Badge>;
+    },
   },
   {
     id: "actions",

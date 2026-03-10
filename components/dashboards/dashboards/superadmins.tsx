@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -23,7 +22,8 @@ import { ColumnDef } from "@tanstack/react-table";
 import { z } from "zod";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { schema as superadminSchema } from "@/components/forms/fields/superadmin";
-import { statuses } from "@/data/status";
+import { statuses, variants } from "@/data/status";
+import { Badge } from "@/components/ui/badge";
 import {
   Select,
   SelectContent,
@@ -241,6 +241,14 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
         {row.original.dietrestriction}
       </Label>
     ),
+  },
+  {
+    accessorKey: "status",
+    header: "Status",
+    cell: ({ row }) => {
+      const status = row.original.status;
+      return <Badge className={variants[status]}>{status}</Badge>;
+    },
   },
   {
     id: "actions",

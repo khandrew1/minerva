@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -16,7 +15,8 @@ import {
 } from "@/components/ui/select";
 import { IconCopy, IconCheck } from "@tabler/icons-react";
 import { useState } from "react";
-import { statuses } from "@/data/status";
+import { statuses, variants } from "@/data/status";
+import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import {
   Drawer,
@@ -220,6 +220,14 @@ export const columns: ColumnDef<z.infer<typeof schema>>[] = [
         {row.original.shirt}
       </Label>
     ),
+  },
+  {
+    accessorKey: "status",
+    header: "Status",
+    cell: ({ row }) => {
+      const status = row.original.status;
+      return <Badge className={variants[status]}>{status}</Badge>;
+    },
   },
   {
     id: "actions",
