@@ -18,7 +18,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { resources, terms } from "@/data/terms";
 import Link from "next/link";
-import { SquareArrowOutUpRight } from "lucide-react";
+import { SquareArrowOutUpRight, X } from "lucide-react";
 import { statuses } from "@/data/status";
 
 export const metadata = {
@@ -378,9 +378,18 @@ export const fields = [
               />
             )}
             {field.state.value && (
-              <span className="text-sm text-muted-foreground">
-                {(field.state.value as File).name}
-              </span>
+              <div className="flex items-center justify-between w-full">
+                <span className="text-sm text-muted-foreground">
+                  {(field.state.value as File).name}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => field.handleChange(null)}
+                  className="text-primary"
+                >
+                  <X size={16} />
+                </button>
+              </div>
             )}
           </div>
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
