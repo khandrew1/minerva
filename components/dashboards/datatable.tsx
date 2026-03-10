@@ -117,7 +117,7 @@ export const DataTable = ({ dashboard }: any) => {
               const ids = table
                 .getSelectedRowModel()
                 .rows.map((row) => row.original._id);
-              table.options.meta?.setStatusMany(ids, "ACCEPTED");
+              table.options.meta?.setStatusMany(ids, "ACCEPTANCE");
               setRowSelection({});
             }}
             disabled={table.getSelectedRowModel().rows.length === 0}
@@ -146,7 +146,7 @@ export const DataTable = ({ dashboard }: any) => {
               const ids = table
                 .getSelectedRowModel()
                 .rows.map((row) => row.original._id);
-              table.options.meta?.setStatusMany(ids, "REJECTED");
+              table.options.meta?.setStatusMany(ids, "REJECTION");
               setRowSelection({});
             }}
             disabled={table.getSelectedRowModel().rows.length === 0}
