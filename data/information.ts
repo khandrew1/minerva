@@ -70,7 +70,7 @@ export const majors = [
   "Comparative Ancient Civilizations",
   "Computer Engineering",
   "Computer Science",
-  "Computer Science with Business Application",
+  "Computer Science with Business Applications",
   "Creative Writing",
   "Data Science",
   "Economics",

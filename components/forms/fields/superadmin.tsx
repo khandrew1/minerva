@@ -87,7 +87,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            First Name<span className="text-red-500">*</span>
+            First Name<span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             className="text-primary"
@@ -98,6 +98,7 @@ export const fields = [
             onChange={(e) => field.handleChange(e.target.value)}
             aria-invalid={isInvalid}
             placeholder="John"
+            required
             autoComplete="off"
           />
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -112,7 +113,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Last Name<span className="text-red-500">*</span>
+            Last Name<span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             id={field.name}
@@ -122,6 +123,7 @@ export const fields = [
             onChange={(e) => field.handleChange(e.target.value)}
             aria-invalid={isInvalid}
             placeholder="Doe"
+            required
             autoComplete="off"
           />
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -136,7 +138,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Email Address<span className="text-red-500">*</span>
+            Email Address<span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             className="text-primary"
@@ -147,6 +149,7 @@ export const fields = [
             onChange={(e) => field.handleChange(e.target.value)}
             aria-invalid={isInvalid}
             placeholder="john.doe@gmail.com"
+            required
             autoComplete="off"
           />
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -161,7 +164,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Phone Number<span className="text-red-500">*</span>
+            Phone Number<span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             className="text-primary"
@@ -172,6 +175,7 @@ export const fields = [
             onChange={(e) => field.handleChange(e.target.value)}
             aria-invalid={isInvalid}
             placeholder="123 456 7890"
+            required
             autoComplete="off"
           />
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -186,7 +190,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Discord Username<span className="text-red-500">*</span>
+            Discord Username<span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             className="text-primary"
@@ -197,6 +201,7 @@ export const fields = [
             onChange={(e) => field.handleChange(e.target.value)}
             aria-invalid={isInvalid}
             placeholder="john.doe"
+            required
             autoComplete="off"
           />
           {isInvalid && <FieldError errors={field.state.meta.errors} />}
@@ -211,7 +216,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Major<span className="text-red-500">*</span>
+            Major<span className="text-destructive">*</span>
           </FieldLabel>
           <NativeSelect
             aria-invalid={isInvalid}
@@ -239,7 +244,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Age<span className="text-red-500">*</span>
+            Age<span className="text-destructive">*</span>
           </FieldLabel>
           <NativeSelect
             aria-invalid={isInvalid}
@@ -267,7 +272,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Grade<span className="text-red-500">*</span>
+            Grade<span className="text-destructive">*</span>
           </FieldLabel>
           <NativeSelect
             aria-invalid={isInvalid}
@@ -295,7 +300,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Team<span className="text-red-500">*</span>
+            Team<span className="text-destructive">*</span>
           </FieldLabel>
 
           <RadioGroup
@@ -325,7 +330,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Gender<span className="text-red-500">*</span>
+            Gender<span className="text-destructive">*</span>
           </FieldLabel>
 
           <RadioGroup
@@ -355,7 +360,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Shirt Size<span className="text-red-500">*</span>
+            Shirt Size<span className="text-destructive">*</span>
           </FieldLabel>
 
           <RadioGroup
@@ -385,7 +390,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Diet Restrictions<span className="text-red-500">*</span>
+            Diet Restrictions<span className="text-destructive">*</span>
           </FieldLabel>
 
           <RadioGroup
@@ -415,7 +420,7 @@ export const fields = [
       return (
         <Field data-invalid={isInvalid}>
           <FieldLabel htmlFor={field.name} className="text-primary">
-            Terms and Conditions<span className="text-red-500">*</span>
+            Terms and Conditions<span className="text-destructive">*</span>
           </FieldLabel>
           <FieldContent className="text-sm">
             <ul className="list-disc mx-3 text-primary">
