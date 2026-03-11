@@ -67,7 +67,7 @@ export const schema = z.object({
     "Please select a valid diet restriction.",
   ),
 
-  picture: z.file("Profile picture must be less than 800KB.").max(800_000),
+  picture: z.file().max(800_000, "Profile picture must be less than 800KB."),
 
   terms: z.literal(true, "You must accept the terms and conditions."),
 
