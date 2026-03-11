@@ -42,11 +42,18 @@ export const schema = speakerSchema;
 function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
   const isMobile = useIsMobile();
   const [copied, setCopied] = useState(false);
+  const [pictureCopied, setPictureCopied] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(item.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleCopyPicture = () => {
+    navigator.clipboard.writeText(item.picture as unknown as string);
+    setPictureCopied(true);
+    setTimeout(() => setPictureCopied(false), 2000);
   };
 
   return (
@@ -109,7 +116,21 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
             </div>
             <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Picture</Label>
-              <p>{item.picture as unknown as string}</p>
+              <div className="flex items-center gap-2">
+                <p className="truncate">{item.picture as unknown as string}</p>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-5 w-5 p-0 shrink-0"
+                  onClick={handleCopyPicture}
+                >
+                  {pictureCopied ? (
+                    <IconCheck className="h-4 w-4" />
+                  ) : (
+                    <IconCopy className="h-4 w-4" />
+                  )}
+                </Button>
+              </div>
             </div>
             <div className="flex flex-col gap-1">
               <Label className="text-muted-foreground">Status</Label>
